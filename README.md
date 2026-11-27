@@ -3,6 +3,10 @@
 Vocal separation (Demucs) + speech recognition (Wav2Vec2) pipeline for extracting
 lyrics from songs, with optional WER evaluation against ground-truth lyrics.
 
+## Demo video
+
+[`demo/1155213082Demo.mp4`](demo/1155213082Demo.mp4) — end-to-end walkthrough of the Gradio demo.
+
 ## Structure
 
 ```
