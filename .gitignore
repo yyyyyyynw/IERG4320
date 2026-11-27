@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Model weights / checkpoints (too large for GitHub; see README.md)
+models/
+
+# Generated outputs
+output/
+output_cli/
+output_webapp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
