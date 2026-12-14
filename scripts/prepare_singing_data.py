@@ -43,6 +43,7 @@ def stream_shard(
     writer: csv.DictWriter,
     max_clips: int,
     max_seconds: float,
+    seen: set[str] | None = None,
 ) -> int:
     url = shard_url(shard)
     print(f"Streaming {url}")
@@ -59,6 +60,8 @@ def stream_shard(
         audio = audio_buffer.pop(clip_id, None)
         meta = meta_buffer.pop(clip_id, None)
         if audio is None or meta is None or not is_usable(meta, max_seconds):
+            return False
+        if seen is not None and f"clips/{clip_id}.flac" in seen:
             return False
 
         (out_dir / "clips" / f"{clip_id}.flac").write_bytes(audio)
@@ -102,24 +105,34 @@ def main() -> None:
     parser.add_argument("--max-clips", type=int, default=900)
     parser.add_argument("--max-seconds", type=float, default=15.0)
     parser.add_argument("--shards", default="0,1", help="Comma-separated shard indices")
+    parser.add_argument("--append", action="store_true",
+                        help="Append to the existing metadata.csv instead of overwriting it")
     args = parser.parse_args()
 
     out_dir = Path(args.out)
     (out_dir / "clips").mkdir(parents=True, exist_ok=True)
     meta_path = out_dir / "metadata.csv"
-    total = 0
 
-    with open(meta_path, "w", newline="", encoding="utf-8") as fh:
+    seen: set[str] = set()
+    if args.append and meta_path.exists():
+        with open(meta_path, newline="", encoding="utf-8") as fh:
+            seen = {row["file_name"] for row in csv.DictReader(fh)}
+        print(f"Appending to existing metadata ({len(seen)} clips)")
+
+    total = 0
+    mode = "a" if args.append else "w"
+    with open(meta_path, mode, newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=FIELDS)
-        writer.writeheader()
+        if mode == "w":
+            writer.writeheader()
         for shard in [int(s) for s in args.shards.split(",") if s.strip()]:
             if total >= args.max_clips:
                 break
             total += stream_shard(
-                shard, out_dir, writer, args.max_clips - total, args.max_seconds
+                shard, out_dir, writer, args.max_clips - total, args.max_seconds, seen
             )
 
-    print(f"\nWrote {total} clips to {out_dir}")
+    print(f"\nAdded {total} clips to {out_dir}")
     print(f"Metadata: {meta_path}")
 
 

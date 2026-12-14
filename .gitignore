@@ -12,7 +12,12 @@ models/
 output/
 output_cli/
 output_webapp/
-results/
+cache/
+
+# Evaluation outputs: keep only the summary tables under version control
+results/*
+!results/summary.md
+!results/summary.csv
 
 # Downloaded training data (regenerate with scripts/prepare_singing_data.py)
 data/

@@ -45,9 +45,12 @@ class DataCollatorForCTCWithPadding:
         input_features = [{"input_values": f["input_values"]} for f in features]
         label_features = [{"input_ids": f["labels"]} for f in features]
 
-        batch = self.processor.pad(input_features, padding=self.padding, return_tensors="pt")
-        with self.processor.as_target_processor():
-            labels_batch = self.processor.pad(label_features, padding=self.padding, return_tensors="pt")
+        batch = self.processor.feature_extractor.pad(
+            input_features, padding=self.padding, return_tensors="pt"
+        )
+        labels_batch = self.processor.tokenizer.pad(
+            label_features, padding=self.padding, return_tensors="pt"
+        )
 
         labels = labels_batch["input_ids"].masked_fill(labels_batch.attention_mask.ne(1), -100)
         batch["labels"] = labels
@@ -92,9 +95,14 @@ def make_compute_metrics(processor: Wav2Vec2Processor):
 
 
 def make_training_args(**kwargs) -> TrainingArguments:
+    """Build TrainingArguments for both transformers v4 (group_by_length) and v5
+    (train_sampling_strategy)."""
     params = inspect.signature(TrainingArguments.__init__).parameters
     if "eval_strategy" not in params and "evaluation_strategy" in params:
         kwargs["evaluation_strategy"] = kwargs.pop("eval_strategy")
+    if "train_sampling_strategy" in params:
+        if kwargs.pop("group_by_length", False):
+            kwargs["train_sampling_strategy"] = "group_by_length"
     return TrainingArguments(**kwargs)
 
 
@@ -138,6 +146,12 @@ def main(args) -> None:
         for name in ("train", "dev", "test")
     }
     (output_dir / "split.json").write_text(json.dumps(split_ids, indent=2), encoding="utf-8")
+    print(f"Split written to {output_dir / 'split.json'}")
+
+    if args.prepare_only:
+        for name, ids in split_ids.items():
+            print(f"  {name}: {len(ids)}")
+        return
 
     processor = Wav2Vec2Processor.from_pretrained(BASE_MODEL_NAME)
     model = Wav2Vec2ForCTC.from_pretrained(
@@ -170,6 +184,13 @@ def main(args) -> None:
 
     collator = DataCollatorForCTCWithPadding(processor=processor, padding=True)
 
+    # transformers v5 dropped warmup_ratio, so derive the step count ourselves:
+    # 10% of the total optimiser steps.
+    steps_per_epoch = max(1, -(-len(train_ds) // (args.batch_size * args.grad_accum)))
+    total_steps = max(1, int(steps_per_epoch * args.epochs))
+    warmup_steps = max(1, int(0.1 * total_steps))
+    print(f"steps/epoch={steps_per_epoch} total_steps={total_steps} warmup_steps={warmup_steps}")
+
     training_args = make_training_args(
         output_dir=str(output_dir),
         per_device_train_batch_size=args.batch_size,
@@ -177,7 +198,7 @@ def main(args) -> None:
         gradient_accumulation_steps=args.grad_accum,
         num_train_epochs=args.epochs,
         learning_rate=args.lr,
-        warmup_ratio=0.1,
+        warmup_steps=warmup_steps,
         weight_decay=0.005,
         logging_steps=20,
         eval_strategy="epoch",
@@ -240,6 +261,8 @@ if __name__ == "__main__":
     parser.add_argument("--dev_ratio", type=float, default=0.1)
     parser.add_argument("--test_ratio", type=float, default=0.1)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--prepare_only", action="store_true",
+                        help="Only write split.json (used to freeze the split before training)")
     args = parser.parse_args()
 
     if torch.cuda.is_available():

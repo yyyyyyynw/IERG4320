@@ -30,31 +30,37 @@ class WhisperTranscriber:
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.model_name = model_name
         self.batch_size = batch_size
-        self.language = None if model_name.endswith(".en") else language
+        # `.en` checkpoints are English-only: passing task/language is an error.
+        self.is_english_only = model_name.endswith(".en")
+        self.language = None if self.is_english_only else language
 
         self.pipe = pipeline(
             "automatic-speech-recognition",
             model=model_name,
             device=0 if self.device == "cuda" else -1,
-            torch_dtype=torch.float16 if self.device == "cuda" else torch.float32,
+            dtype=torch.float16 if self.device == "cuda" else torch.float32,
+            ignore_warning=True,
         )
         print(f"Whisper ready on {self.device}")
 
     def transcribe_waveform(self, y, sr: int = TARGET_SR) -> str:
         if y is None or len(y) == 0:
             return ""
-        generate_kwargs = {"task": "transcribe"}
-        if self.language:
-            generate_kwargs["language"] = self.language
 
-        result = self.pipe(
-            {"array": y, "sampling_rate": sr},
-            chunk_length_s=30,
-            stride_length_s=5,
-            batch_size=self.batch_size,
-            return_timestamps=False,
-            generate_kwargs=generate_kwargs,
-        )
+        generate_kwargs = {"no_repeat_ngram_size": 5}
+        if not self.is_english_only:
+            generate_kwargs.update({"task": "transcribe", "language": self.language})
+
+        kwargs = {
+            "chunk_length_s": 30,
+            "stride_length_s": 5,
+            "batch_size": self.batch_size,
+            "return_timestamps": False,
+        }
+        if generate_kwargs:
+            kwargs["generate_kwargs"] = generate_kwargs
+
+        result = self.pipe({"array": y, "sampling_rate": sr}, **kwargs)
         return result["text"].strip().lower()
 
     def transcribe(self, audio_path: str | os.PathLike) -> str:
