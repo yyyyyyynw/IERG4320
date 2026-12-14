@@ -14,10 +14,8 @@ output_cli/
 output_webapp/
 cache/
 
-# Evaluation outputs: keep only the summary tables under version control
-results/*
-!results/summary.md
-!results/summary.csv
+# Evaluation outputs: keep the summary tables, skip per-clip detail
+results/**/evaluation.csv
 
 # Downloaded training data (regenerate with scripts/prepare_singing_data.py)
 data/

@@ -1,0 +1,2 @@
+model,label,clips,wer_mean,cer_mean,wer_weighted,ref_words_total,seconds_per_clip
+whisper,Whisper small.en (zero-shot),83.0,1.2048721920797247,0.8546517435347927,1.1009615384615385,1248.0,1.5069879518072289

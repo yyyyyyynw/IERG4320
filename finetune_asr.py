@@ -172,9 +172,9 @@ def main(args) -> None:
             print(f"  {name}: {len(ids)}")
         return
 
-    processor = Wav2Vec2Processor.from_pretrained(BASE_MODEL_NAME)
+    processor = Wav2Vec2Processor.from_pretrained(args.base_model)
     model = Wav2Vec2ForCTC.from_pretrained(
-        BASE_MODEL_NAME,
+        args.base_model,
         ctc_loss_reduction="mean",
         pad_token_id=processor.tokenizer.pad_token_id,
         ctc_zero_infinity=True,
@@ -274,6 +274,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Fine-tune Wav2Vec2 for singing lyrics.")
     parser.add_argument("--dataset_path", required=True)
     parser.add_argument("--output_dir", default="models/wav2vec2_singing")
+    parser.add_argument("--base_model", default=BASE_MODEL_NAME,
+                        help="HF id or local checkpoint to start from (use for continued training)")
     parser.add_argument("--epochs", type=float, default=4)
     parser.add_argument("--batch_size", type=int, default=2)
     parser.add_argument("--grad_accum", type=int, default=4)
