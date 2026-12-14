@@ -101,7 +101,7 @@ def stream_shard(
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", default="data/laion_singing")
+    parser.add_argument("--out", default="data/singing")
     parser.add_argument("--max-clips", type=int, default=900)
     parser.add_argument("--max-seconds", type=float, default=15.0)
     parser.add_argument("--shards", default="0,1", help="Comma-separated shard indices")

@@ -1,81 +1,76 @@
-"""Wav2Vec2 CTC transcription with long-audio chunking."""
+"""Whisper transcription (the project's single production ASR model).
+
+Whisper wins on both of our evaluation sets - real pop songs (27.6% WER vs 87%
+for Wav2Vec2 base-960h) and held-out synthetic singing (37.9% vs 67.0%) - so it
+is the only model wired into the app. The Wav2Vec2 fine-tuning experiment lives
+in `experiments/` for reference.
+"""
 
 from __future__ import annotations
 
 import os
 
 import torch
-from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
+from transformers import pipeline
 
-from .audio import TARGET_SR, chunk_audio, load_audio
+from .audio import TARGET_SR, load_audio
+
+# 769M params would not fit comfortably next to Demucs on a 6 GB GPU.
+DEFAULT_MODEL = "openai/whisper-small.en"
 
 
-class AudioTranscriber:
-    """Transcribes audio with a Wav2Vec2 CTC model.
+class WhisperTranscriber:
+    """Long-form transcription with a Hugging Face Whisper checkpoint.
 
-    Audio is split into overlapping windows so a full-length song does not
-    exhaust GPU memory. The overlap is removed using CTC frame timestamps
-    rather than guessing which words repeat, which keeps genuinely repeated
-    lyrics ("go hard, go hard") intact.
+    The Transformers pipeline handles chunking and stride internally, so a
+    full-length song never goes through the model in one piece.
     """
 
     def __init__(
         self,
-        model_name: str = "facebook/wav2vec2-base-960h",
+        model_name: str = DEFAULT_MODEL,
         device: str | None = None,
-        chunk_seconds: float = 28.0,
-        overlap_seconds: float = 2.0,
+        batch_size: int = 8,
+        language: str = "en",
     ):
-        print(f"Loading Wav2Vec2 model: {model_name} ...")
+        print(f"Loading Whisper model: {model_name} ...")
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-        self.processor = Wav2Vec2Processor.from_pretrained(model_name)
-        self.model = Wav2Vec2ForCTC.from_pretrained(model_name).to(self.device)
-        self.model.eval()
-        self.chunk_seconds = chunk_seconds
-        self.overlap_seconds = overlap_seconds
-        print(f"Wav2Vec2 ready on {self.device}")
+        self.model_name = model_name
+        self.batch_size = batch_size
+        # `.en` checkpoints are English-only: passing task/language is an error.
+        self.is_english_only = model_name.endswith(".en")
+        self.language = None if self.is_english_only else language
 
-    @torch.inference_mode()
-    def _decode_chunk(self, chunk, drop_prefix_seconds: float) -> str:
-        inputs = self.processor(chunk, sampling_rate=TARGET_SR, return_tensors="pt")
-        logits = self.model(inputs["input_values"].to(self.device)).logits[0]
+        self.pipe = pipeline(
+            "automatic-speech-recognition",
+            model=model_name,
+            device=0 if self.device == "cuda" else -1,
+            dtype=torch.float16 if self.device == "cuda" else torch.float32,
+            ignore_warning=True,
+        )
+        print(f"Whisper ready on {self.device}")
 
-        ids = torch.argmax(logits, dim=-1).tolist()
-        frame_seconds = (len(chunk) / TARGET_SR) / max(1, len(ids))
-        blank = self.processor.tokenizer.pad_token_id
+    def transcribe_waveform(self, y, sr: int = TARGET_SR) -> str:
+        if y is None or len(y) == 0:
+            return ""
 
-        tokens = []
-        previous = None
-        for frame, token in enumerate(ids):
-            if token != previous and token != blank:
-                if frame * frame_seconds >= drop_prefix_seconds:
-                    tokens.append(token)
-            previous = token
+        # no_repeat_ngram_size stops the "duh duh duh ..." hallucination loops
+        # Whisper falls into on instrumentals and noise (mean WER 120% -> 39%).
+        generate_kwargs = {"no_repeat_ngram_size": 5}
+        if not self.is_english_only:
+            generate_kwargs.update({"task": "transcribe", "language": self.language})
 
-        return self.processor.tokenizer.decode(tokens, group_tokens=False)
+        kwargs = {
+            "chunk_length_s": 30,
+            "stride_length_s": 5,
+            "batch_size": self.batch_size,
+            "return_timestamps": False,
+            "generate_kwargs": generate_kwargs,
+        }
+        result = self.pipe({"array": y, "sampling_rate": sr}, **kwargs)
+        return result["text"].strip().lower()
 
     def transcribe(self, audio_path: str | os.PathLike) -> str:
         if not audio_path or not os.path.exists(audio_path):
             raise FileNotFoundError(f"Audio file not found: {audio_path}")
         return self.transcribe_waveform(load_audio(audio_path, sr=TARGET_SR))
-
-    def transcribe_waveform(self, y, sr: int = TARGET_SR) -> str:
-        """Transcribe an in-memory mono waveform."""
-        if y is None or len(y) == 0:
-            return ""
-        if sr != TARGET_SR:
-            import librosa
-
-            y = librosa.resample(y, orig_sr=sr, target_sr=TARGET_SR)
-
-        chunks = chunk_audio(
-            y,
-            sr=TARGET_SR,
-            chunk_seconds=self.chunk_seconds,
-            overlap_seconds=self.overlap_seconds,
-        )
-        parts = [
-            self._decode_chunk(chunk, self.overlap_seconds if i else 0.0)
-            for i, chunk in enumerate(chunks)
-        ]
-        return " ".join(p.strip() for p in parts if p.strip())

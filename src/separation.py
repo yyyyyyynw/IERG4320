@@ -1,4 +1,8 @@
-"""Vocal separation with Demucs (subprocess wrapper)."""
+"""Vocal / instrumental separation with Demucs.
+
+Demucs is run in a child process so its model is unloaded afterwards and does
+not compete with the ASR model for VRAM.
+"""
 
 from __future__ import annotations
 
@@ -7,9 +11,16 @@ import re
 import shutil
 import subprocess
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 _WINDOWS_BAD = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
+
+
+@dataclass
+class Stems:
+    vocals: str
+    instrumental: str
 
 
 def _safe_stem(audio_path: Path) -> str:
@@ -19,16 +30,15 @@ def _safe_stem(audio_path: Path) -> str:
     return stem or "audio"
 
 
-def separate_vocals_demucs(
+def separate_stems(
     audio_path: str,
     output_dir: str = "output",
     model_name: str = "htdemucs",
     device: str | None = None,
-) -> str | None:
-    """Separate the vocal stem of `audio_path` and return its path.
+) -> Stems | None:
+    """Split `audio_path` into a vocal stem and an instrumental (accompaniment).
 
-    Runs Demucs in a child process so its model is unloaded afterwards and does
-    not compete with the ASR model for VRAM.
+    Returns None when separation fails, so callers can fall back to the mix.
     """
     audio = Path(audio_path)
     if not audio.exists():
@@ -39,7 +49,7 @@ def separate_vocals_demucs(
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Demucs names its output folder after the input stem; sanitise it so the
-    # expected path is stable on Windows.
+    # expected paths are stable on Windows.
     stem = _safe_stem(audio)
     demucs_input = audio
     if stem != audio.stem:
@@ -57,7 +67,7 @@ def separate_vocals_demucs(
         command += ["-d", device]
     command.append(str(demucs_input))
 
-    print("Starting vocal separation with Demucs ...")
+    print("Separating vocals and instrumental with Demucs ...")
     try:
         result = subprocess.run(command, check=True, capture_output=True, text=True)
         if result.stdout.strip():
@@ -71,16 +81,20 @@ def separate_vocals_demucs(
         print("Demucs is not installed. Run: pip install demucs")
         return None
 
-    vocal_path = output_dir / model_name / demucs_input.stem / "vocals.wav"
-    if not vocal_path.exists():
-        # Fall back to the most recent vocals.wav Demucs produced.
-        candidates = sorted(
-            output_dir.rglob("vocals.wav"), key=lambda p: p.stat().st_mtime, reverse=True
-        )
-        if not candidates:
-            print(f"Error: Demucs ran but no vocals.wav was found under {output_dir}")
-            return None
-        vocal_path = candidates[0]
+    stem_dir = output_dir / model_name / demucs_input.stem
+    vocals = stem_dir / "vocals.wav"
+    instrumental = stem_dir / "no_vocals.wav"
 
-    print(f"Vocal separation successful: {vocal_path}")
-    return str(vocal_path)
+    if not vocals.exists() or not instrumental.exists():
+        print(f"Error: Demucs ran but expected stems were not found in {stem_dir}")
+        return None
+
+    # Demucs calls the accompaniment "no_vocals"; give it a friendlier name.
+    friendly = stem_dir / "instrumental.wav"
+    if not friendly.exists():
+        os.replace(instrumental, friendly)
+    else:
+        instrumental.unlink(missing_ok=True)
+
+    print(f"Stems ready: {vocals} | {friendly}")
+    return Stems(vocals=str(vocals), instrumental=str(friendly))

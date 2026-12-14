@@ -5,29 +5,26 @@ __pycache__/
 venv/
 env/
 
-# Model weights / checkpoints (too large for GitHub; see README.md)
+# Model weights / checkpoints (hundreds of MB each)
 models/
 
 # Generated outputs
 output/
 output_cli/
 output_webapp/
+output_demo/
+demo_output/
 cache/
+*.log
+*.err
 
-# Evaluation outputs: keep the summary tables, skip per-clip detail
-results/**/evaluation.csv
-
-# Downloaded training data (regenerate with scripts/prepare_singing_data.py)
+# Training data (~700 MB of audio). Regenerate with:
+#   python experiments/prepare_singing_data.py
 data/
 
-# Logs
-*.log
+# Evaluation detail: keep the summary tables, skip per-clip dumps
+results/**/evaluation.csv
 
 # OS / editor
 .DS_Store
 Thumbs.db
-# Scratch
-demo_output/
-logs_*.log
-logs_*.err
-install_*.log

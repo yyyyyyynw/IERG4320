@@ -20,7 +20,7 @@ sys.path.insert(0, ".")
 
 from src.evaluation import normalize_text  # noqa: E402
 
-META = "data/laion_singing/metadata.csv"
+META = "data/singing/metadata.csv"
 SPLIT = "models/wav2vec2_singing/split.json"
 OUT = "data/demo_long.wav"
 GROUP = "data/demo_long_groundtruth.txt"

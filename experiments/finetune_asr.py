@@ -7,7 +7,7 @@ Differences from the original v1 script (which overfit 20 clips from one song):
   * gradient accumulation + gradient checkpointing to fit a 6 GB GPU.
 
 Example:
-    python finetune_asr.py --dataset_path data/laion_singing/metadata.csv \\
+    python finetune_asr.py --dataset_path data/singing/metadata.csv \\
         --output_dir models/wav2vec2_singing --epochs 4 --batch_size 2 --grad_accum 4
 """
 
