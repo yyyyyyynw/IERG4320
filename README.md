@@ -11,13 +11,8 @@ song.mp3 ──► Demucs (htdemucs, 2 stems) ──┬──► vocals.wav ─�
 
 ## Report
 
-- [`report/REPORT.md`](report/REPORT.md) — final report (tables, dataflow, screenshots)
-- [`report/report.docx`](report/report.docx) — same report for submission
-
-## Demo video
-
-- [`demo/1155213082Demo.mp4`](demo/1155213082Demo.mp4) — recorded walkthrough (older UI)
-- [`demo/walkthrough.gif`](demo/walkthrough.gif) — current UI: input → running → results
+- [`report/REPORT.pdf`](report/REPORT.pdf) — final report, 7 pages
+- [`report/REPORT.md`](report/REPORT.md) — same content, rendered on GitHub
 
 ## Model
 
