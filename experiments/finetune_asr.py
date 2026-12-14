@@ -31,8 +31,8 @@ from datasets import Dataset
 from transformers import (Trainer, TrainingArguments, Wav2Vec2ForCTC,
                           Wav2Vec2Processor, set_seed)
 
-from src.audio import TARGET_SR
-from src.evaluation import clean_for_vocab, normalize_text
+from src.core import clean_for_vocab, normalize_text
+from src.transcription import TARGET_SR
 
 BASE_MODEL_NAME = "facebook/wav2vec2-base-960h"
 

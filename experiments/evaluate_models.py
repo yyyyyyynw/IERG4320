@@ -18,9 +18,11 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.evaluation import score_transcript  # noqa: E402
+from src.core import score_transcript  # noqa: E402
 from src.transcription import WhisperTranscriber  # noqa: E402
-from experiments.wav2vec2_backend import Wav2Vec2Transcriber  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from wav2vec2_backend import Wav2Vec2Transcriber  # noqa: E402
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 

@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.audio import TARGET_SR, load_audio  # noqa: E402
+from src.transcription import TARGET_SR, load_audio  # noqa: E402
 
 
 def chunk_audio(y, sr=TARGET_SR, chunk_seconds=28.0, overlap_seconds=2.0):

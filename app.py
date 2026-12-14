@@ -1,8 +1,7 @@
-"""Gradio demo: upload a song, get the lyrics, the vocal stem and the instrumental.
+"""Gradio demo: upload a song, get the lyrics plus the vocal and instrumental stems.
 
-The Whisper model is loaded lazily on the first request and then cached, so
-later requests are fast. Each request writes to its own folder under
-output_webapp/.
+Whisper is loaded lazily on the first request and cached afterwards. Each
+request writes to its own folder under output_webapp/.
 """
 
 from __future__ import annotations
@@ -15,7 +14,7 @@ from pathlib import Path
 import gradio as gr
 import pandas as pd
 
-from src.pipeline import MODEL_NAME, PROJECT_ROOT, build_transcriber, run_pipeline
+from src.core import MODEL_NAME, PROJECT_ROOT, build_transcriber, run_pipeline
 
 OUTPUT_DIR = PROJECT_ROOT / "output_webapp"
 MAX_OUTPUT_AGE_HOURS = 24
@@ -44,8 +43,10 @@ def cleanup_outputs(max_age_hours: float = MAX_OUTPUT_AGE_HOURS) -> None:
 
 
 def process_song(audio_file, ground_truth_text, separate, progress=gr.Progress()):
+    """Run the pipeline and shape the result for the seven UI outputs."""
+    empty = (None, None, None, None, "_Upload an audio file first._", pd.DataFrame(), "")
     if audio_file is None:
-        return (None, None, None, None, "_Upload an audio file first._", pd.DataFrame(), "")
+        return empty
 
     cleanup_outputs()
     request_dir = OUTPUT_DIR / uuid.uuid4().hex
@@ -61,7 +62,6 @@ def process_song(audio_file, ground_truth_text, separate, progress=gr.Progress()
         result = run_pipeline(
             audio_path=audio_file,
             output_dir=str(request_dir),
-            model_name=MODEL_NAME,
             ground_truth=(ground_truth_text or "").strip() or None,
             separate=bool(separate),
             transcriber=_get_transcriber(),
@@ -71,51 +71,44 @@ def process_song(audio_file, ground_truth_text, separate, progress=gr.Progress()
         logs.append(f"Pipeline failed: {exc}")
         return (None, None, None, None, "_Pipeline failed._", pd.DataFrame(), "\n".join(logs))
 
-    transcript_md = result["transcript"] or "_(nothing transcribed)_"
-
-    rows = []
+    score_row = {}
     if result["score"]:
-        rows.append({
+        score_row = {k: v for k, v in {
             "WER (%)": round(result["score"]["wer"] * 100, 2),
             "CER (%)": round(result["score"]["cer"] * 100, 2),
             "Words": result["score"]["hyp_words"],
             "Reference words": result["score"]["ref_words"],
-        })
-    score_table = pd.DataFrame(rows, columns=["WER (%)", "CER (%)", "Words", "Reference words"])
+        }.items()}
 
-    logs.append("")
-    for err in result["errors"]:
-        logs.append(f"ERROR: {err}")
-    logs.append(f"Timings: {result['timings']}")
-    logs.append(f"Output folder: {request_dir}")
+    logs += [""]
+    logs += [f"ERROR: {e}" for e in result["errors"]]
+    logs += [f"Timings: {result['timings']}", f"Output folder: {request_dir}"]
 
     return (
         result["waveform_original"],
         result["vocals_path"],
         result["instrumental_path"],
         result["waveform_vocals"],
-        transcript_md,
-        score_table,
+        result["transcript"] or "_(nothing transcribed)_",
+        pd.DataFrame([score_row], columns=["WER (%)", "CER (%)", "Words", "Reference words"]),
         "\n".join(logs),
     )
 
 
 def build_ui() -> gr.Blocks:
     with gr.Blocks(title="IERG4320 - Lyric Extraction") as demo:
-        gr.Markdown("# IERG4320 Project: Lyric Extraction from Songs")
         gr.Markdown(
+            "# IERG4320 Project: Lyric Extraction from Songs\n"
             "Upload a song. The app separates it into **vocals** and **instrumental**, "
             "transcribes the vocals with Whisper, and scores the lyrics if you paste the "
-            "correct text.\n\n"
-            f"**Model:** `{MODEL_NAME}`"
+            f"correct text.\n\n**Model:** `{MODEL_NAME}`"
         )
 
         with gr.Row():
             with gr.Column(scale=1):
                 audio_input = gr.Audio(type="filepath", label="Upload song")
                 gt_input = gr.Textbox(
-                    lines=5,
-                    label="Correct lyrics (optional, for WER/CER)",
+                    lines=5, label="Correct lyrics (optional, for WER/CER)",
                     placeholder="Paste the ground-truth lyrics here...",
                 )
                 separate_input = gr.Checkbox(value=True, label="Separate vocals / instrumental first")
@@ -146,13 +139,8 @@ def build_ui() -> gr.Blocks:
             fn=process_song,
             inputs=[audio_input, gt_input, separate_input],
             outputs=[
-                original_waveform_output,
-                vocals_output,
-                instrumental_output,
-                vocal_waveform_output,
-                transcript_output,
-                scores_output,
-                log_output,
+                original_waveform_output, vocals_output, instrumental_output,
+                vocal_waveform_output, transcript_output, scores_output, log_output,
             ],
         )
     return demo

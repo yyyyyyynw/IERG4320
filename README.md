@@ -11,7 +11,7 @@ song.mp3 ──► Demucs (htdemucs, 2 stems) ──┬──► vocals.wav ─�
 
 ## Demo video
 
-[`demo/1155213082Demo.mp4`](demo/1155213082Demo.mp4) — end-to-end walkthrough of the Gradio demo.
+[`demo/1155213082Demo.mp4`](demo/1155213082Demo.mp4) — walkthrough of the Gradio demo.
 
 ## Model
 
@@ -34,23 +34,19 @@ kept in [`experiments/`](experiments/README.md) for the report, not used at runt
 main.py                     # CLI: song in, lyrics + stems out
 app.py                      # Gradio web demo
 src/
-  audio.py                  # 16 kHz mono loading
-  separation.py             # Demucs → vocals.wav + instrumental.wav
-  transcription.py          # Whisper backend
-  evaluation.py             # text normalisation, WER + CER
-  visualization.py          # waveform plots (Agg backend)
-  pipeline.py               # shared end-to-end orchestration
+  core.py                   # text norm + WER/CER, waveform plot, pipeline
+  separation.py             # Demucs -> vocals.wav + instrumental.wav
+  transcription.py          # audio loading + Whisper backend
 experiments/                # fine-tuning + benchmarking (not used by the app)
   finetune_asr.py           # Wav2Vec2 CTC fine-tune, train/dev/test split
   wav2vec2_backend.py       # chunked CTC inference
   evaluate_models.py        # benchmark Whisper vs Wav2Vec2 checkpoints
   prepare_singing_data.py   # build the singing corpus from LAION SV1K
-  consolidate_data.py       # clean metadata / drop orphan clips
-  make_demo_audio.py        # build a long demo file for chunking demos
+  README.md                 # how to reproduce the experiments
 data/singing/               # training corpus (827 clips, 2.61 h) — not in git
 my_custom_dataset/          # 20 real pop clips + metadata.csv (eval set)
+results/RESULTS.md          # all benchmark tables
 tests/test_core.py          # fast unit tests
-results/                    # benchmark summaries per experiment
 ```
 
 ## Setup
@@ -100,52 +96,41 @@ full-length song never goes through the model in one piece.
 
 ```bash
 python experiments/prepare_singing_data.py --max-clips 900 --max-seconds 15
-python experiments/consolidate_data.py
 ```
 
 ## Results
 
-### Held-out synthetic singing (83 clips)
+Full tables and the reproduction commands live in [`results/RESULTS.md`](results/RESULTS.md).
+Summary:
 
-| model | WER % (mean) | WER % (median) | CER % | s/clip |
-|---|---:|---:|---:|---:|
-| **Whisper small.en (chosen)** | **39.36** | **31.25** | 27.86 | 0.82 |
-| Wav2Vec2 v2 (fine-tuned, 2.9 h) | 43.64 | 40.00 | **24.75** | 0.08 |
-| Wav2Vec2 base-960h | 69.39 | 61.54 | 38.24 | 0.08 |
-| Wav2Vec2 v1 (original 20-clip fine-tune) | 130.92 | 100.00 | 95.69 | 0.09 |
+| dataset | Whisper small.en | Wav2Vec2 base | Wav2Vec2 v2 |
+|---|---:|---:|---:|
+| Held-out synthetic singing, WER | **37.9 %** | 67.0 % | 42.3 % |
+| Held-out synthetic singing, CER | 27.9 % | 38.2 % | **24.8 %** |
+| Real pop songs, WER (mix) | **27.6 %** | 87.1 % | 95.1 % |
+| Real pop songs, WER (+ Demucs) | **32.5 %** | 76.1 % | 87.1 % |
 
-### Real pop songs (20 clips, length-weighted WER)
+Three findings:
 
-| model | mix | + Demucs |
-|---|---:|---:|
-| **Whisper small.en** | **27.6** | 32.5 |
-| Wav2Vec2 base-960h | 87.1 | 76.1 |
-| Wav2Vec2 v2 | 95.1 | 87.1 |
-| Wav2Vec2 v1 | 100.6 | 104.3 |
-
-Two findings worth reporting:
-
-1. **Demucs helps CTC models but hurts Whisper** (−10 points for Wav2Vec2,
-   +5 for Whisper). Whisper is already robust to music and loses accuracy on the
-   unnatural residual. The app still separates first, because the instrumental
-   stem is a product requirement and because users can disable it.
-2. **Synthetic-only fine-tuning does not transfer to produced pop** (v2 95 % vs
-   base 87 % on real songs, despite winning 42 % vs 67 % on synthetic singing).
-
-## The bug that explains the old numbers
-
-`facebook/wav2vec2-base-960h` ships an **uppercase A–Z vocabulary** with
-`do_lower_case=False`. The original script tokenised mixed-case lyrics directly,
-so almost every character became `<unk>`; the CTC model had nothing to learn and
-collapsed to emitting blanks. That is why v1 scores 130 % WER on held-out clips
-and 100 % even on the 20 clips it was trained on. `clean_for_vocab()` now strips
-punctuation, spells out digits and uppercases when the vocab requires it, and
-`tests/test_core.py` guards the behaviour.
+1. **Demucs helps CTC models but hurts Whisper** (about 10 points better for
+   Wav2Vec2, 5 points worse for Whisper). Whisper is already robust to music and
+   loses accuracy on the unnatural residual. The app still separates first,
+   because the instrumental stem is a product requirement — and it can be
+   switched off.
+2. **Synthetic-only fine-tuning does not transfer to produced pop.** v2 wins on
+   synthetic singing (42 % vs 67 %) but loses to the plain base model on real
+   songs (95 % vs 87 %). Autotune, reverb, ad-libs and stacked harmonies are
+   absent from the training corpus.
+3. **The old model was broken by a vocabulary bug.** `wav2vec2-base-960h` has an
+   uppercase A–Z vocab with `do_lower_case=False`, so lowercase lyrics became
+   `<unk>` and the CTC model collapsed to blank output. That is why v1 scores
+   130 % WER on held-out clips and 100 % even on its own 20 training clips.
+   `clean_for_vocab()` fixes it and `tests/test_core.py` guards it.
 
 ## Experimental protocol
 
 - Clips are split 80/10/10 into train/dev/test **before** training; the test
-  split is touched once, for the numbers in `results/`.
+  split is touched once, for the numbers in `results/RESULTS.md`.
 - WER is reported unweighted, median and length-weighted (median because a few
   Whisper repetition loops on a 10-word clip can add >1000 % WER on one item).
 - CER is reported alongside WER because lyric lines are short and one word

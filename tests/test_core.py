@@ -5,12 +5,13 @@ Run with:  python -m pytest tests -q      (or)   python tests/test_core.py
 
 from __future__ import annotations
 
+import csv
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.evaluation import clean_for_vocab, normalize_text, score_transcript  # noqa: E402
+from src.core import clean_for_vocab, normalize_text, score_transcript  # noqa: E402
 
 
 class _UpperTokenizer:
@@ -35,8 +36,7 @@ def test_score_transcript_perfect_match():
 
 
 def test_score_transcript_one_word_wrong():
-    score = score_transcript("a b c d", "a b c x")
-    assert abs(score["wer"] - 0.25) < 1e-9
+    assert abs(score_transcript("a b c d", "a b c x")["wer"] - 0.25) < 1e-9
 
 
 def test_score_transcript_empty_hypothesis():
@@ -54,8 +54,6 @@ def test_clean_for_vocab_spells_out_digits():
 
 def test_dataset_metadata_is_clean():
     """Every row of the consolidated training metadata points at a real file."""
-    import csv
-
     root = Path(__file__).resolve().parent.parent / "data" / "singing"
     meta = root / "metadata.csv"
     if not meta.exists():
