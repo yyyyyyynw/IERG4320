@@ -9,9 +9,15 @@ song.mp3 ──► Demucs (htdemucs, 2 stems) ──┬──► vocals.wav ─�
                                          WER / CER vs. reference (optional)
 ```
 
+## Report
+
+- [`report/REPORT.md`](report/REPORT.md) — final report (tables, dataflow, screenshots)
+- [`report/report.docx`](report/report.docx) — same report for submission
+
 ## Demo video
 
-[`demo/1155213082Demo.mp4`](demo/1155213082Demo.mp4) — walkthrough of the Gradio demo.
+- [`demo/1155213082Demo.mp4`](demo/1155213082Demo.mp4) — recorded walkthrough (older UI)
+- [`demo/walkthrough.gif`](demo/walkthrough.gif) — current UI: input → running → results
 
 ## Model
 
