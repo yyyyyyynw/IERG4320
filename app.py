@@ -131,12 +131,14 @@ def build_ui() -> gr.Blocks:
             with gr.Column(scale=2):
                 log_output = gr.Textbox(label="Progress log", lines=8, interactive=False)
                 transcripts_output = gr.Markdown(label="Transcripts")
-                scores_output = gr.Dataframe(
-                    label="Scores",
-                    headers=["Model", "WER (%)", "CER (%)", "Words"],
-                    interactive=False,
-                    wrap=True,
-                )
+
+        scores_output = gr.Dataframe(
+            label="Scores",
+            headers=["Model", "WER (%)", "CER (%)", "Words"],
+            column_widths=["50%", "16%", "16%", "12%"],
+            interactive=False,
+            wrap=True,
+        )
 
         with gr.Row():
             original_waveform_output = gr.Image(label="Original waveform")
