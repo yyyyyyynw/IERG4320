@@ -12,6 +12,13 @@ models/
 output/
 output_cli/
 output_webapp/
+results/
+
+# Downloaded training data (regenerate with scripts/prepare_singing_data.py)
+data/
+
+# Logs
+*.log
 
 # OS / editor
 .DS_Store

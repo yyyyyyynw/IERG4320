@@ -1,171 +1,169 @@
-# app.py
+"""Gradio demo: upload a song, separate the vocals, transcribe lyrics.
+
+Models are loaded lazily and cached, so the first request pays the load cost and
+later requests are fast. Outputs go to a per-request folder under output_webapp.
+"""
+
+from __future__ import annotations
+
 import os
-import gradio as gr
-import time
 import shutil
+import time
+import uuid
 
-# 1. Import project modules
-from src.separation import separate_vocals_demucs
-from src.transcription import AudioTranscriber
-from src.evaluation import calculate_wer
-from src.visualization import plot_waveform, plot_wer_comparison
+import gradio as gr
+import pandas as pd
 
-# 2. Global settings and model loading
-print("="*30)
-print("Initializing Web Service... This may take a moment.")
-print("="*30)
+from src.pipeline import (DEFAULT_MODEL, MODEL_REGISTRY, PROJECT_ROOT,
+                          available_models, build_transcriber, run_pipeline)
 
-# --- Constants ---
-OUTPUT_DIR = "output_webapp"
-FINETUNED_MODEL_PATH = "./models/my_finetuned_model"
-BASE_MODEL_NAME = "facebook/wav2vec2-base-960h"
+OUTPUT_DIR = PROJECT_ROOT / "output_webapp"
+MAX_OUTPUT_AGE_HOURS = 24
 
-# --- Create output directory ---
-os.makedirs(OUTPUT_DIR, exist_ok=True)
-
-# --- Load transcription models once at startup ---
-print("\n--- Loading Base Model ---")
-base_transcriber = AudioTranscriber(model_name=BASE_MODEL_NAME)
-
-finetuned_transcriber = None
-if os.path.exists(FINETUNED_MODEL_PATH):
-    print("\n--- Loading Fine-tuned Model ---")
-    finetuned_transcriber = AudioTranscriber(model_name=FINETUNED_MODEL_PATH)
-else:
-    print(f"\nWarning: Fine-tuned model not found at {FINETUNED_MODEL_PATH}.")
-
-print("\nInitialization Complete. Web service is ready.")
-print("="*30)
+_MODEL_CACHE: dict[str, object] = {}
 
 
-# 3. Define the core processing function
-def process_song(audio_file, ground_truth_text):
-    """
-    Main function to process an uploaded audio file.
-    It orchestrates separation, transcription, evaluation, and visualization.
-    """
+def _get_transcriber(key: str):
+    if key not in _MODEL_CACHE:
+        _MODEL_CACHE[key] = build_transcriber(key)
+    return _MODEL_CACHE[key]
+
+
+def cleanup_outputs(max_age_hours: float = MAX_OUTPUT_AGE_HOURS) -> None:
+    """Delete per-request folders left over from earlier runs."""
+    if not OUTPUT_DIR.exists():
+        return
+    cutoff = time.time() - max_age_hours * 3600
+    for child in OUTPUT_DIR.iterdir():
+        try:
+            if child.is_dir() and child.stat().st_mtime < cutoff:
+                shutil.rmtree(child, ignore_errors=True)
+        except OSError:
+            pass
+
+
+def process_song(audio_file, ground_truth_text, model_keys, separate, progress=gr.Progress()):
     if audio_file is None:
-        return (None, None, None, "Please upload an audio file first.", "", None, "Error: No audio file provided.")
+        return (None, None, None, "", pd.DataFrame(), None, "Please upload an audio file first.")
+    if not model_keys:
+        return (None, None, None, "", pd.DataFrame(), None, "Please select at least one model.")
 
-    # Create a unique subdirectory for this request
-    request_id = str(int(time.time()))
-    request_output_dir = os.path.join(OUTPUT_DIR, request_id)
-    os.makedirs(request_output_dir, exist_ok=True)
-    
-    original_audio_path = audio_file
-    log_messages = "Processing started...\n"
+    cleanup_outputs()
+    request_dir = OUTPUT_DIR / uuid.uuid4().hex
+    request_dir.mkdir(parents=True, exist_ok=True)
 
-    # Step 1: Visualize original audio
-    log_messages += "1. Generating original audio waveform...\n"
-    original_waveform_path = os.path.join(request_output_dir, "1_original_waveform.png")
-    plot_waveform(original_audio_path, original_waveform_path, "Original Song Waveform")
-    
-    # Step 2: Separate vocals
-    log_messages += "2. Separating vocals (this may take a few minutes)...\n"
-    vocal_path = separate_vocals_demucs(original_audio_path, request_output_dir)
-    
-    if not vocal_path:
-        log_messages += "Error: Vocal separation failed. Check console logs.\n"
-        return (original_waveform_path, None, None, "", "", None, log_messages)
-    
-    log_messages += f"   Vocal separation successful.\n"
+    logs: list[str] = []
 
-    # Step 3: Visualize separated vocals
-    log_messages += "3. Generating vocals waveform...\n"
-    vocal_waveform_path = os.path.join(request_output_dir, "2_vocal_waveform.png")
-    plot_waveform(vocal_path, vocal_waveform_path, "Separated Vocals Waveform")
+    def on_progress(frac: float, message: str) -> None:
+        logs.append(message)
+        progress(frac, desc=message)
 
-    # Step 4: Transcribe lyrics
-    log_messages += "4. Transcribing with base model...\n"
-    base_lyrics = base_transcriber.transcribe(vocal_path)
-    log_messages += f"   Base model result: {base_lyrics}\n"
-    
-    finetuned_lyrics = "Fine-tuned model not loaded."
-    if finetuned_transcriber:
-        log_messages += "5. Transcribing with fine-tuned model...\n"
-        finetuned_lyrics = finetuned_transcriber.transcribe(vocal_path)
-        log_messages += f"   Fine-tuned model result: {finetuned_lyrics}\n"
+    try:
+        result = run_pipeline(
+            audio_path=audio_file,
+            output_dir=str(request_dir),
+            models=model_keys,
+            ground_truth=(ground_truth_text or "").strip() or None,
+            separate=bool(separate),
+            transcriber_factory=_get_transcriber,
+            progress=on_progress,
+        )
+    except Exception as exc:  # never leave the UI hanging
+        logs.append(f"Pipeline failed: {exc}")
+        return (None, None, None, "", pd.DataFrame(), None, "\n".join(logs))
 
-    # Step 5: Evaluate performance and visualize
-    wer_comparison_path = None
-    if ground_truth_text and ground_truth_text.strip():
-        log_messages += "6. Calculating Word Error Rate (WER)...\n"
-        base_wer = calculate_wer(ground_truth_text, base_lyrics)
-        log_messages += f"   Base model WER: {base_wer:.2%}\n"
+    transcripts_md = []
+    for key, text in result["transcripts"].items():
+        transcripts_md.append(f"### {MODEL_REGISTRY[key]['label']}\n{text or '_(empty)_'}")
 
-        if finetuned_transcriber:
-            finetuned_wer = calculate_wer(ground_truth_text, finetuned_lyrics)
-            log_messages += f"   Fine-tuned model WER: {finetuned_wer:.2%}\n"
-            
-            wer_comparison_path = os.path.join(request_output_dir, "3_wer_comparison.png")
-            plot_wer_comparison(base_wer, finetuned_wer, wer_comparison_path)
-            log_messages += "   WER comparison plot generated.\n"
-    else:
-        log_messages += "Ground truth not provided, skipping WER calculation.\n"
+    rows = [
+        {
+            "Model": MODEL_REGISTRY[key]["label"],
+            "WER (%)": round(score["wer"] * 100, 2),
+            "CER (%)": round(score["cer"] * 100, 2),
+            "Words": score["hyp_words"],
+        }
+        for key, score in result["scores"].items()
+    ]
+    score_table = pd.DataFrame(rows, columns=["Model", "WER (%)", "CER (%)", "Words"])
 
-    log_messages += "\nProcessing complete!"
-    
-    # Return all results in the correct order for the UI
+    logs.append("")
+    for key, msg in result["errors"].items():
+        logs.append(f"ERROR {key}: {msg}")
+    logs.append(f"Timings: {result['timings']}")
+    logs.append(f"Output folder: {request_dir}")
+
     return (
-        original_waveform_path,
-        vocal_path,
-        vocal_waveform_path,
-        base_lyrics,
-        finetuned_lyrics,
-        wer_comparison_path,
-        log_messages
+        result["waveform_original"],
+        result["vocals_path"],
+        result["waveform_vocals"],
+        "\n\n".join(transcripts_md),
+        score_table,
+        result["wer_plot"],
+        "\n".join(logs),
     )
 
 
-# 4. Create and launch the Gradio interface
-with gr.Blocks() as iface:
-    gr.Markdown("# IERG4320 Project: Lyric Extraction from Songs")
-    gr.Markdown(
-        "**Instructions:**\n"
-        "1. Upload an audio file (e.g., `.mp3`, `.wav`).\n"
-        "2. (Optional) Enter the correct lyrics in the textbox below to calculate Word Error Rate (WER).\n"
-        "3. Click `Start Processing` and wait for the results."
-    )
+def build_ui() -> gr.Blocks:
+    models = available_models()
+    choices = [(spec["label"], key) for key, spec in models.items()]
+    default = [DEFAULT_MODEL] if DEFAULT_MODEL in models else [choices[0][1]]
 
-    with gr.Row():
-        with gr.Column(scale=1):
-            audio_input = gr.Audio(type="filepath", label="Upload Song File")
-            gt_input = gr.Textbox(lines=5, label="Enter Correct Lyrics (Optional)", placeholder="Enter ground truth lyrics here...")
-            submit_btn = gr.Button("Start Processing", variant="primary")
-        
-        with gr.Column(scale=2):
-            log_output = gr.Textbox(label="Processing Log", lines=10, interactive=False)
+    with gr.Blocks(title="IERG4320 - Lyric Extraction") as demo:
+        gr.Markdown("# IERG4320 Project: Lyric Extraction from Songs")
+        gr.Markdown(
+            "Upload a song, optionally paste the correct lyrics to score the result, "
+            "then pick one or more ASR models to compare.\n\n"
+            "**Pipeline:** Demucs vocal separation → chunked ASR → WER/CER."
+        )
 
-    gr.Markdown("---")
-    gr.Markdown("## Processing Results")
+        with gr.Row():
+            with gr.Column(scale=1):
+                audio_input = gr.Audio(type="filepath", label="Upload song")
+                gt_input = gr.Textbox(
+                    lines=5, label="Correct lyrics (optional, for WER/CER)",
+                    placeholder="Paste the ground-truth lyrics here...",
+                )
+                model_input = gr.CheckboxGroup(choices=choices, value=default, label="Models")
+                separate_input = gr.Checkbox(value=True, label="Separate vocals with Demucs first")
+                submit_btn = gr.Button("Start processing", variant="primary")
 
-    with gr.Row():
-        original_waveform_output = gr.Image(label="1. Original Audio Waveform")
-        vocal_waveform_output = gr.Image(label="3. Vocals Waveform")
-        wer_plot_output = gr.Image(label="5. Model Performance (WER)")
+            with gr.Column(scale=2):
+                log_output = gr.Textbox(label="Progress log", lines=8, interactive=False)
+                transcripts_output = gr.Markdown(label="Transcripts")
+                scores_output = gr.Dataframe(
+                    label="Scores",
+                    headers=["Model", "WER (%)", "CER (%)", "Words"],
+                    interactive=False,
+                    wrap=True,
+                )
 
-    # This component directly fulfills the requirement to show the intermediate vocal result
-    vocal_audio_output = gr.Audio(label="2. Intermediate Result: Separated Vocals")
+        with gr.Row():
+            original_waveform_output = gr.Image(label="Original waveform")
+            vocal_waveform_output = gr.Image(label="Separated vocal waveform")
+            wer_plot_output = gr.Image(label="WER comparison")
 
-    with gr.Row():
-        base_lyrics_output = gr.Textbox(label="4a. Base Model Lyrics", lines=5, interactive=False)
-        finetuned_lyrics_output = gr.Textbox(label="4b. Fine-tuned Model Lyrics", lines=5, interactive=False)
+        vocal_audio_output = gr.Audio(label="Separated vocals (intermediate result)")
 
-    # Connect the button to the function and UI components
-    submit_btn.click(
-        fn=process_song,
-        inputs=[audio_input, gt_input],
-        outputs=[
-            original_waveform_output,
-            vocal_audio_output,
-            vocal_waveform_output,
-            base_lyrics_output,
-            finetuned_lyrics_output,
-            wer_plot_output,
-            log_output
-        ]
-    )
+        submit_btn.click(
+            fn=process_song,
+            inputs=[audio_input, gt_input, model_input, separate_input],
+            outputs=[
+                original_waveform_output,
+                vocal_audio_output,
+                vocal_waveform_output,
+                transcripts_output,
+                scores_output,
+                wer_plot_output,
+                log_output,
+            ],
+        )
+    return demo
+
 
 if __name__ == "__main__":
-    # Launch the web application
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    cleanup_outputs(max_age_hours=72)
+    iface = build_ui()
+    iface.queue(default_concurrency_limit=1, max_size=8)
     iface.launch()

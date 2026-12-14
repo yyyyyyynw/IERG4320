@@ -1,150 +1,250 @@
-# finetune_asr.py
-import os
+"""Fine-tune Wav2Vec2 for singing-voice lyrics recognition.
+
+Differences from the original v1 script (which overfit 20 clips from one song):
+  * real train/dev/test split, so WER is measured on unseen audio;
+  * WER/CER computed every epoch and used for best-checkpoint selection;
+  * a sane LR schedule (warmup_ratio instead of warmup_steps > total steps);
+  * gradient accumulation + gradient checkpointing to fit a 6 GB GPU.
+
+Example:
+    python finetune_asr.py --dataset_path data/laion_singing/metadata.csv \\
+        --output_dir models/wav2vec2_singing --epochs 4 --batch_size 2 --grad_accum 4
+"""
+
+from __future__ import annotations
+
 import argparse
+import inspect
+import json
+import os
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Dict, List, Union
+
+import jiwer
+import librosa
+import numpy as np
 import pandas as pd
 import torch
 from datasets import Dataset
-from transformers import (
-    Wav2Vec2ForCTC,
-    Wav2Vec2Processor,
-    Trainer,
-    TrainingArguments
-)
-import librosa
-from dataclasses import dataclass
-from typing import Dict, List, Union
+from transformers import (Trainer, TrainingArguments, Wav2Vec2ForCTC,
+                          Wav2Vec2Processor, set_seed)
 
-# 1. Define Data Collator
+from src.audio import TARGET_SR
+from src.evaluation import normalize_text
+
+BASE_MODEL_NAME = "facebook/wav2vec2-base-960h"
+
+
 @dataclass
 class DataCollatorForCTCWithPadding:
     processor: Wav2Vec2Processor
     padding: Union[bool, str] = True
 
     def __call__(self, features: List[Dict[str, Union[List[int], torch.Tensor]]]) -> Dict[str, torch.Tensor]:
-        input_features = [{"input_values": feature["input_values"]} for feature in features]
-        label_features = [{"input_ids": feature["labels"]} for feature in features]
+        input_features = [{"input_values": f["input_values"]} for f in features]
+        label_features = [{"input_ids": f["labels"]} for f in features]
 
-        batch = self.processor.pad(
-            input_features,
-            padding=self.padding,
-            return_tensors="pt",
-        )
-
+        batch = self.processor.pad(input_features, padding=self.padding, return_tensors="pt")
         with self.processor.as_target_processor():
-            labels_batch = self.processor.pad(
-                label_features,
-                padding=self.padding,
-                return_tensors="pt",
-            )
+            labels_batch = self.processor.pad(label_features, padding=self.padding, return_tensors="pt")
 
         labels = labels_batch["input_ids"].masked_fill(labels_batch.attention_mask.ne(1), -100)
         batch["labels"] = labels
-
         return batch
 
-# 2. Define Dataset Preparation Function
-def prepare_dataset(batch, processor, target_sampling_rate=16000):
-    audio_path = batch["path"]
-    try:
-        speech_array, _ = librosa.load(audio_path, sr=target_sampling_rate)
-        processed_batch = processor(speech_array, sampling_rate=target_sampling_rate, text=batch["sentence"])
-        
-        batch["input_values"] = processed_batch.input_values[0]
-        batch["labels"] = processed_batch.labels
-        
-    except Exception as e:
-        print(f"Error processing {audio_path}: {e}")
-        batch["input_values"] = []
-        batch["labels"] = []
 
-    return batch
+def prepare_example(batch, processor: Wav2Vec2Processor) -> dict:
+    speech, _ = librosa.load(batch["path"], sr=TARGET_SR)
+    processed = processor(
+        speech, sampling_rate=TARGET_SR, text=batch["sentence"], return_attention_mask=False
+    )
+    return {
+        "input_values": processed.input_values[0],
+        "labels": processed.labels,
+        "length": len(speech) / TARGET_SR,
+    }
 
-# 3. Main Finetuning Logic
-def main(args):
-    # Setup paths
-    output_dir = "./models/my_finetuned_model"
-    os.makedirs(output_dir, exist_ok=True)
 
-    # Load dataset from CSV
-    print(f"Loading metadata from: {args.dataset_path}")
+def make_compute_metrics(processor: Wav2Vec2Processor):
+    def compute_metrics(pred) -> dict:
+        pred_ids = np.argmax(pred.predictions, axis=-1)
+        pred_str = processor.batch_decode(pred_ids)
+
+        labels = pred.label_ids.copy()
+        labels[labels == -100] = processor.tokenizer.pad_token_id
+        label_str = processor.batch_decode(labels, group_tokens=False)
+
+        pairs = [
+            (normalize_text(ref), normalize_text(hyp))
+            for ref, hyp in zip(label_str, pred_str)
+            if normalize_text(ref)
+        ]
+        if not pairs:
+            return {"wer": 1.0, "cer": 1.0}
+        refs, hyps = zip(*pairs)
+        return {
+            "wer": float(jiwer.wer(list(refs), list(hyps))),
+            "cer": float(jiwer.cer(list(refs), list(hyps))),
+        }
+
+    return compute_metrics
+
+
+def make_training_args(**kwargs) -> TrainingArguments:
+    params = inspect.signature(TrainingArguments.__init__).parameters
+    if "eval_strategy" not in params and "evaluation_strategy" in params:
+        kwargs["evaluation_strategy"] = kwargs.pop("eval_strategy")
+    return TrainingArguments(**kwargs)
+
+
+def make_trainer(**kwargs) -> Trainer:
+    params = inspect.signature(Trainer.__init__).parameters
+    if "processing_class" not in params and "tokenizer" in params:
+        kwargs["tokenizer"] = kwargs.pop("processing_class")
+    return Trainer(**kwargs)
+
+
+def split_frame(df: pd.DataFrame, seed: int, dev_ratio: float, test_ratio: float) -> pd.DataFrame:
+    df = df.sample(frac=1.0, random_state=seed).reset_index(drop=True)
+    n = len(df)
+    n_test = max(1, int(round(n * test_ratio)))
+    n_dev = max(1, int(round(n * dev_ratio)))
+    df["split"] = "train"
+    df.loc[: n_dev - 1, "split"] = "dev"
+    df.loc[n_dev : n_dev + n_test - 1, "split"] = "test"
+    return df
+
+
+def main(args) -> None:
+    set_seed(args.seed)
+
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    print(f"Loading metadata: {args.dataset_path}")
     df = pd.read_csv(args.dataset_path)
-    dataset_dir = os.path.dirname(os.path.abspath(args.dataset_path))
-    df['path'] = df['file_name'].apply(lambda x: os.path.join(dataset_dir, x))
-    
-    df = df[df['path'].apply(os.path.exists)]
-    print(f"Found {len(df)} existing audio files.")
-    custom_dataset = Dataset.from_pandas(df)
+    dataset_dir = Path(args.dataset_path).resolve().parent
+    df["path"] = df["file_name"].apply(lambda name: str(dataset_dir / name))
+    df = df[df["path"].apply(os.path.exists)].reset_index(drop=True)
+    if len(df) < 5:
+        raise SystemExit(f"Only {len(df)} usable audio files found - need at least 5.")
 
-    # Load pretrained model and processor
-    model_name = "facebook/wav2vec2-base-960h"
-    print(f"Loading pre-trained components: {model_name}")
-    processor = Wav2Vec2Processor.from_pretrained(model_name)
-    model = Wav2Vec2ForCTC.from_pretrained(model_name)
-    
-    # Freeze the feature encoder
+    df = split_frame(df, args.seed, args.dev_ratio, args.test_ratio)
+    print(df["split"].value_counts().to_string())
+
+    split_ids = {
+        name: sorted(df.loc[df.split == name, "file_name"].tolist())
+        for name in ("train", "dev", "test")
+    }
+    (output_dir / "split.json").write_text(json.dumps(split_ids, indent=2), encoding="utf-8")
+
+    processor = Wav2Vec2Processor.from_pretrained(BASE_MODEL_NAME)
+    model = Wav2Vec2ForCTC.from_pretrained(
+        BASE_MODEL_NAME,
+        ctc_loss_reduction="mean",
+        pad_token_id=processor.tokenizer.pad_token_id,
+        ctc_zero_infinity=True,
+    )
     model.freeze_feature_encoder()
 
-    # Preprocess the dataset
-    print("Preprocessing dataset...")
-    custom_dataset = custom_dataset.map(
-        lambda batch: prepare_dataset(batch, processor),
-        num_proc=1 # Use a single process to avoid potential issues on Windows
-    )
-    
-    original_size = len(custom_dataset)
-    custom_dataset = custom_dataset.filter(lambda example: len(example['input_values']) > 0)
-    if len(custom_dataset) < original_size:
-        print(f"Filtered out {original_size - len(custom_dataset)} corrupted samples.")
+    def to_dataset(frame: pd.DataFrame) -> Dataset:
+        ds = Dataset.from_dict({
+            "path": frame["path"].tolist(),
+            "sentence": frame["sentence"].tolist(),
+        })
+        ds = ds.map(lambda b: prepare_example(b, processor), num_proc=1, desc="preprocessing")
+        before = len(ds)
+        ds = ds.filter(
+            lambda e: len(e["input_values"]) > TARGET_SR // 3
+            and 0 < len(e["labels"]) < max(2, len(e["input_values"]) // 320)
+        )
+        if len(ds) < before:
+            print(f"  dropped {before - len(ds)} unusable examples")
+        return ds
 
-    # Instantiate data collator
-    data_collator = DataCollatorForCTCWithPadding(processor=processor, padding=True)
+    train_ds = to_dataset(df[df.split == "train"])
+    dev_ds = to_dataset(df[df.split == "dev"])
+    test_ds = to_dataset(df[df.split == "test"])
+    print(f"train={len(train_ds)} dev={len(dev_ds)} test={len(test_ds)}")
 
-    # Define training arguments
-    training_args = TrainingArguments(
-        output_dir=output_dir,
-        group_by_length=True,
+    collator = DataCollatorForCTCWithPadding(processor=processor, padding=True)
+
+    training_args = make_training_args(
+        output_dir=str(output_dir),
         per_device_train_batch_size=args.batch_size,
+        per_device_eval_batch_size=max(1, args.batch_size),
+        gradient_accumulation_steps=args.grad_accum,
         num_train_epochs=args.epochs,
-        fp16=torch.cuda.is_available(),
-        save_steps=500,
-        logging_steps=50,
-        learning_rate=1e-4,
+        learning_rate=args.lr,
+        warmup_ratio=0.1,
         weight_decay=0.005,
-        warmup_steps=1000,
+        logging_steps=20,
+        eval_strategy="epoch",
+        save_strategy="epoch",
         save_total_limit=2,
+        load_best_model_at_end=True,
+        metric_for_best_model="wer",
+        greater_is_better=False,
+        fp16=torch.cuda.is_available(),
+        gradient_checkpointing=True,
+        group_by_length=True,
+        dataloader_num_workers=0,
+        report_to=[],
+        seed=args.seed,
     )
 
-    # Instantiate Trainer
-    trainer = Trainer(
+    trainer = make_trainer(
         model=model,
-        data_collator=data_collator,
         args=training_args,
-        train_dataset=custom_dataset,
-        tokenizer=processor.feature_extractor,
+        data_collator=collator,
+        train_dataset=train_ds,
+        eval_dataset=dev_ds,
+        compute_metrics=make_compute_metrics(processor),
+        processing_class=processor.feature_extractor,
     )
 
-    # Start training
-    print("\n" + "="*30 + "\n   STARTING MODEL FINETUNING   \n" + "="*30 + "\n")
+    print("\n=== training ===")
     trainer.train()
 
-    # Save final model and processor
-    print("Training finished. Saving final components.")
-    trainer.save_model(output_dir)
-    processor.save_pretrained(output_dir)
-    print(f"Model and processor saved to: {output_dir}")
+    print("\n=== test evaluation ===")
+    test_metrics = trainer.evaluate(test_ds, metric_key_prefix="test")
+    print(test_metrics)
+    (output_dir / "test_metrics.json").write_text(
+        json.dumps(test_metrics, indent=2), encoding="utf-8"
+    )
 
-# 4. Script Entry Point
+    predictions = trainer.predict(test_ds)
+    pred_ids = np.argmax(predictions.predictions, axis=-1)
+    pred_str = processor.batch_decode(pred_ids)
+    labels = predictions.label_ids.copy()
+    labels[labels == -100] = processor.tokenizer.pad_token_id
+    label_str = processor.batch_decode(labels, group_tokens=False)
+    pd.DataFrame({"reference": label_str, "prediction": pred_str}).to_csv(
+        output_dir / "test_predictions.csv", index=False, encoding="utf-8"
+    )
+
+    trainer.save_model(str(output_dir))
+    processor.save_pretrained(str(output_dir))
+    print(f"Model and processor saved to {output_dir}")
+
+
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Finetune a Wav2Vec2 ASR model.")
-    parser.add_argument("--dataset_path", type=str, required=True, help="Path to the metadata.csv file.")
-    parser.add_argument("--epochs", type=int, default=10, help="Number of training epochs.")
-    parser.add_argument("--batch_size", type=int, default=2, help="Training batch size per device.")
-    
-    parsed_args = parser.parse_args()
-    
-    if torch.cuda.is_available():
-        print(f"CUDA is available. Using GPU: {torch.cuda.get_device_name(0)}")
-    else:
-        print("CUDA not available. Training on CPU will be very slow.")
+    parser = argparse.ArgumentParser(description="Fine-tune Wav2Vec2 for singing lyrics.")
+    parser.add_argument("--dataset_path", required=True)
+    parser.add_argument("--output_dir", default="models/wav2vec2_singing")
+    parser.add_argument("--epochs", type=float, default=4)
+    parser.add_argument("--batch_size", type=int, default=2)
+    parser.add_argument("--grad_accum", type=int, default=4)
+    parser.add_argument("--lr", type=float, default=3e-4)
+    parser.add_argument("--dev_ratio", type=float, default=0.1)
+    parser.add_argument("--test_ratio", type=float, default=0.1)
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
 
-    main(parsed_args)
+    if torch.cuda.is_available():
+        print(f"CUDA available: {torch.cuda.get_device_name(0)}")
+    else:
+        print("CUDA not available - training on CPU will be very slow.")
+
+    main(args)
