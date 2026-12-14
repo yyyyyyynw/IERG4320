@@ -13,7 +13,20 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.audio import TARGET_SR, chunk_audio, chunk_windows  # noqa: E402
-from src.evaluation import normalize_text, score_transcript  # noqa: E402
+from src.evaluation import clean_for_vocab, normalize_text, score_transcript  # noqa: E402
+
+
+class _UpperTokenizer:
+    do_lower_case = False
+
+
+def test_clean_for_vocab_uppercases_for_uppercase_vocab():
+    # The 960h checkpoint has an A-Z-only vocab; lowercase text became <unk>.
+    assert clean_for_vocab("I'm the one", _UpperTokenizer()) == "IM THE ONE"
+
+
+def test_clean_for_vocab_spells_out_digits():
+    assert clean_for_vocab("love you 3000", _UpperTokenizer()) == "LOVE YOU THREE ZERO ZERO ZERO"
 
 
 def test_normalize_text_handles_apostrophes():

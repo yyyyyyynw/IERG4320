@@ -17,6 +17,7 @@ import argparse
 import inspect
 import json
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Union
@@ -31,7 +32,7 @@ from transformers import (Trainer, TrainingArguments, Wav2Vec2ForCTC,
                           Wav2Vec2Processor, set_seed)
 
 from src.audio import TARGET_SR
-from src.evaluation import normalize_text
+from src.evaluation import clean_for_vocab, normalize_text
 
 BASE_MODEL_NAME = "facebook/wav2vec2-base-960h"
 
@@ -57,10 +58,20 @@ class DataCollatorForCTCWithPadding:
         return batch
 
 
+_DIGITS = {
+    "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four",
+    "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine",
+}
+_DIGIT_RE = re.compile(r"\d")
+
+
 def prepare_example(batch, processor: Wav2Vec2Processor) -> dict:
     speech, _ = librosa.load(batch["path"], sr=TARGET_SR)
     processed = processor(
-        speech, sampling_rate=TARGET_SR, text=batch["sentence"], return_attention_mask=False
+        speech,
+        sampling_rate=TARGET_SR,
+        text=clean_for_vocab(batch["sentence"], processor.tokenizer),
+        return_attention_mask=False,
     )
     return {
         "input_values": processed.input_values[0],
@@ -70,6 +81,8 @@ def prepare_example(batch, processor: Wav2Vec2Processor) -> dict:
 
 
 def make_compute_metrics(processor: Wav2Vec2Processor):
+    state = {"printed": False}
+
     def compute_metrics(pred) -> dict:
         pred_ids = np.argmax(pred.predictions, axis=-1)
         pred_str = processor.batch_decode(pred_ids)
@@ -77,6 +90,12 @@ def make_compute_metrics(processor: Wav2Vec2Processor):
         labels = pred.label_ids.copy()
         labels[labels == -100] = processor.tokenizer.pad_token_id
         label_str = processor.batch_decode(labels, group_tokens=False)
+
+        if not state["printed"] and label_str:
+            # One decoded pair is enough to catch vocab mismatches (<unk> spam).
+            print(f"\n  [sanity] ref: {label_str[0][:90]!r}")
+            print(f"  [sanity] hyp: {pred_str[0][:90]!r}")
+            state["printed"] = True
 
         pairs = [
             (normalize_text(ref), normalize_text(hyp))
@@ -171,7 +190,8 @@ def main(args) -> None:
         before = len(ds)
         ds = ds.filter(
             lambda e: len(e["input_values"]) > TARGET_SR // 3
-            and 0 < len(e["labels"]) < max(2, len(e["input_values"]) // 320)
+            and len(e["labels"]) > 1
+            and len(e["labels"]) < max(2, len(e["input_values"]) // 320)
         )
         if len(ds) < before:
             print(f"  dropped {before - len(ds)} unusable examples")

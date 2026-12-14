@@ -54,3 +54,27 @@ def calculate_wer(reference: str, hypothesis: str) -> float:
 
 def calculate_cer(reference: str, hypothesis: str) -> float:
     return score_transcript(reference, hypothesis)["cer"]
+
+
+_DIGITS = {
+    "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four",
+    "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine",
+}
+_DIGIT_RE = re.compile(r"\d")
+
+
+def clean_for_vocab(text: str, tokenizer) -> str:
+    """Map free text onto a CTC tokenizer's vocabulary before tokenisation.
+
+    facebook/wav2vec2-base-960h has an UPPERCASE-only vocab and
+    `do_lower_case=False`, so lowercase lyrics (and punctuation) silently become
+    `<unk>`. That single bug is why the original v1 fine-tune was unusable: its
+    labels were almost entirely `<unk>`, so the CTC model collapsed to emitting
+    blanks. Digits are not in the vocab either, so they are spelled out.
+    """
+    text = normalize_text(text)
+    text = _DIGIT_RE.sub(lambda m: f" {_DIGITS[m.group()]} ", text)
+    text = " ".join(text.split())
+    if not getattr(tokenizer, "do_lower_case", True):
+        text = text.upper()
+    return text
