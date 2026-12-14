@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import io
 import json
 import tarfile
@@ -24,7 +25,7 @@ from pathlib import Path
 
 BASE_URL = "https://huggingface.co/datasets/laion/singing-voice-1k/resolve/main/data"
 
-FIELDS = ["file_name", "sentence", "target_seconds", "genre", "gender", "description"]
+FIELDS = ["file_name", "sentence", "source", "split", "duration"]
 
 
 def shard_url(shard: int) -> str:
@@ -61,17 +62,17 @@ def stream_shard(
         meta = meta_buffer.pop(clip_id, None)
         if audio is None or meta is None or not is_usable(meta, max_seconds):
             return False
-        if seen is not None and f"clips/{clip_id}.flac" in seen:
+        relative = f"singing/clips/{clip_id}.flac"
+        if seen is not None and relative in seen:
             return False
 
         (out_dir / "clips" / f"{clip_id}.flac").write_bytes(audio)
         writer.writerow({
-            "file_name": f"clips/{clip_id}.flac",
+            "file_name": relative,
             "sentence": " ".join(meta["lyrics_raw"].split()),
-            "target_seconds": meta.get("target_seconds", ""),
-            "genre": meta.get("genre", ""),
-            "gender": meta.get("gender", ""),
-            "description": meta.get("description", ""),
+            "source": "synthetic",
+            "split": hash_split(clip_id),
+            "duration": meta.get("target_seconds", ""),
         })
         written += 1
         if written % 25 == 0:
@@ -99,28 +100,35 @@ def stream_shard(
     return written
 
 
+def hash_split(clip_id: str) -> str:
+    """Deterministic 80/10/10 assignment so a re-download reproduces the split."""
+    bucket = int(hashlib.md5(clip_id.encode()).hexdigest(), 16) % 100
+    return "test" if bucket < 10 else ("dev" if bucket < 20 else "train")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", default="data/singing")
+    parser.add_argument("--out", default="data/singing", help="Where the audio clips go")
+    parser.add_argument("--metadata", default="data/metadata.csv",
+                        help="Merged dataset manifest to append to")
     parser.add_argument("--max-clips", type=int, default=900)
     parser.add_argument("--max-seconds", type=float, default=15.0)
     parser.add_argument("--shards", default="0,1", help="Comma-separated shard indices")
-    parser.add_argument("--append", action="store_true",
-                        help="Append to the existing metadata.csv instead of overwriting it")
     args = parser.parse_args()
 
     out_dir = Path(args.out)
     (out_dir / "clips").mkdir(parents=True, exist_ok=True)
-    meta_path = out_dir / "metadata.csv"
+    meta_path = Path(args.metadata)
+    meta_path.parent.mkdir(parents=True, exist_ok=True)
 
     seen: set[str] = set()
-    if args.append and meta_path.exists():
+    if meta_path.exists():
         with open(meta_path, newline="", encoding="utf-8") as fh:
             seen = {row["file_name"] for row in csv.DictReader(fh)}
-        print(f"Appending to existing metadata ({len(seen)} clips)")
+        print(f"Merging into {meta_path} ({len(seen)} rows already present)")
 
     total = 0
-    mode = "a" if args.append else "w"
+    mode = "a" if meta_path.exists() else "w"
     with open(meta_path, mode, newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=FIELDS)
         if mode == "w":

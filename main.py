@@ -25,7 +25,7 @@ def resolve_ground_truth(audio_path: str, metadata_path: str | None, reference_t
         return reference_text
 
     if not metadata_path:
-        default_metadata = PROJECT_ROOT / "my_custom_dataset" / "metadata.csv"
+        default_metadata = PROJECT_ROOT / "data" / "metadata.csv"
         metadata_path = str(default_metadata) if default_metadata.exists() else None
     if not metadata_path or not os.path.exists(metadata_path):
         return None

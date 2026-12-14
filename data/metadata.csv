@@ -1,0 +1,848 @@
+file_name,sentence,source,split,duration
+real/clip_001.wav,Bullet to the heart,real,eval,
+real/clip_002.wav,Finger on the trigger I know it's too late to be saved,real,eval,
+real/clip_003.wav,I'm the one you've chosen to hit I'm your victim,real,eval,
+real/clip_004.wav,Locked and loaded finding your target You marked it,real,eval,
+real/clip_005.wav,Six seconds 'til it's man down,real,eval,
+real/clip_006.wav,You wanna hit me with an arrow,real,eval,
+real/clip_007.wav,Cause now I'm staring down a barrel,real,eval,
+real/clip_008.wav,I fell in love with your impression,real,eval,
+real/clip_009.wav,I wish I knew you were an actress,real,eval,
+real/clip_010.wav,They must've kicked you out of heaven,real,eval,
+real/clip_011.wav,Devil in a black dress,real,eval,
+real/clip_012.wav,All I wish the clock be ticking in slomo,real,eval,
+real/clip_013.wav,In a room with no exit not expecting things to be like this yeah,real,eval,
+real/clip_014.wav,Cause you're mine Oxygen,real,eval,
+real/clip_015.wav,Live off you,real,eval,
+real/clip_016.wav,"I'm topless, walkin' to the front line with no ammo",real,eval,
+real/clip_017.wav,"Go hard, go hard, go hard in beast mode",real,eval,
+real/clip_018.wav,Come back to my life Come back to my life ,real,eval,
+real/clip_019.wav,"I know I might get shot, but I still go though",real,eval,
+real/clip_020.wav,"Time keep passing by, I'm just gonna slowly close my eyes",real,eval,
+singing/clips/en_0000069.flac,You leave the crew behind. Forget the trend. The spire glows in the quiet.,synthetic,train,15
+singing/clips/en_0000610.flac,Your hollow statement falls on my lap. That ring is a human surprise.,synthetic,train,7
+singing/clips/en_0000643.flac,This promotion reeks of rot. The city's grime is a reminder. I choke on this gilded filth.,synthetic,train,15
+singing/clips/en_0000940.flac,I remember that Newport night. One headlight cut the dark. A robber missed his count. I am still here.,synthetic,test,15
+singing/clips/en_0001019.flac,". Your policy is petty, But my affluence rules this planet. Bow to my angle, You pathetic little pansy.",synthetic,train,7
+singing/clips/en_0001031.flac,You turned the heap to gold. No rejection could stop your reel. Every colleague knows your worth.,synthetic,train,7
+singing/clips/en_0001312.flac,The eve falls fast. I look for the commander. The force I want Will shatter my dreams.,synthetic,train,15
+singing/clips/en_0001332.flac,Your cortex flickers in the green. The contention lacks any decency. You are drifting.,synthetic,train,15
+singing/clips/en_0001344.flac,I tripped on the tube. My tag fell off. The news hit like a bay. I hide my face.,synthetic,train,15
+singing/clips/en_0001387.flac,"Tired hoof beats in confusion, A hollow ghost of platonism remains.",synthetic,train,7
+singing/clips/en_0001783.flac,My nerves surrender to this admission. The period of Holmes ends in gratitude.,synthetic,train,7
+singing/clips/en_0001862.flac,The janitor watches our grouping. I am the missile.,synthetic,train,7
+singing/clips/en_0001963.flac,". Tracing the arc of a lost language, A crutch for my denomination of dreams.",synthetic,train,7
+singing/clips/en_0002063.flac,The argon light is a nuisance. I dream of a run. You leave me waiting.,synthetic,train,15
+singing/clips/en_0002295.flac,Your hollow satisfaction is a fragile bubble. I watch the thread of your lies fraying. I loathe the way you pretend to care.,synthetic,train,15
+singing/clips/en_0002385.flac,You are a rustler of my spirit. Your comedy is a heap of acid. The sour truth burns my throat.,synthetic,train,15
+singing/clips/en_0002427.flac,"tattered wardrobe holds my desperation, active shadows haunt this Atlanta derivation.",synthetic,train,7
+singing/clips/en_0002572.flac,No speech remains here. Rest in this golden speck. Accept my proposal. Pure bliss flows.,synthetic,test,15
+singing/clips/en_0003120.flac,Acid baths dissolve the paper. Broadening the spree of integration. My resentment rots this room.,synthetic,train,15
+singing/clips/en_0003261.flac,The cable snaps. The chart fails. The reactant bleeds. I am hollow.,synthetic,train,7
+singing/clips/en_0003544.flac,Watch the tick. The setup is perfect. No concern. Burn the cigarette. This instance is mine.,synthetic,train,7
+singing/clips/en_0003980.flac,Your quiet goitre swells. A stunted infant. Tread on pbs.,synthetic,dev,7
+singing/clips/en_0004080.flac,My ribcage is a box. The population of my bones aches. The backing of my spine breaks.,synthetic,dev,15
+singing/clips/en_0004479.flac,The hound howls near the pottery. I grip the cold pistol tight.,synthetic,train,7
+singing/clips/en_0004672.flac,"The tide pulls the golf course. Within this radius, a subspecies fears.",synthetic,train,7
+singing/clips/en_0004718.flac,I tripped by the station. My friendship is a root. Left my pride in the garage. I'm mortified.,synthetic,test,15
+singing/clips/en_0005430.flac,"First belief dies. My bronchus burns. Pentagon lies. Action, verb, now.",synthetic,train,7
+singing/clips/en_0005656.flac,Your earnings mean nothing. Your seizure of truth is just a din. Calibration fails in your diffusion.,synthetic,dev,7
+singing/clips/en_0005711.flac,"Our relations broke by reflex. A reactant of fury. Overall, I lost you.",synthetic,train,7
+singing/clips/en_0005803.flac,"Mamma told me folklore, but the rabbi says I'm weary.",synthetic,train,7
+singing/clips/en_0006242.flac,You claimed proprietorship of my heart. Then you grabbed my haversack. That blaze in your eyes was just a trick.,synthetic,train,15
+singing/clips/en_0006337.flac,Your saline eyes track me. Compulsive fear takes hold. You are an animal. I see the dread.,synthetic,train,15
+singing/clips/en_0006455.flac,The cold spread of dust A broken sculpture in the hall A hollow combination of shadows And grey.,synthetic,train,15
+singing/clips/en_0006598.flac,"Your force cracks my ribs. No authenticity, just a bloody illustration.",synthetic,train,7
+singing/clips/en_0006942.flac,I scan the chromium wardrobe. The cow's magnitude defies risk. I crave the secrets.,synthetic,train,15
+singing/clips/en_0007650.flac,". I find plenty in this room, A comprehension of every scar. No essay needs to explain The cancer that I survived. I am grateful to be here.",synthetic,train,15
+singing/clips/en_0007829.flac,I see your prominence rise. I drop the rein. This establishment is shaking. My breath catches.,synthetic,train,15
+singing/clips/en_0008380.flac,thought Your name haunts every text. I loathe your adequacy and dependence. My disapproval burns.,synthetic,train,7
+singing/clips/en_0009015.flac,"Your hollow look is a documentary. A manifestation of rot, broadening the void inside me.",synthetic,train,15
+singing/clips/en_0009061.flac,Every facet of this captivity burns. The immediacy of this encounter. My rage fuels the room.,synthetic,dev,15
+singing/clips/en_0009458.flac,Dust dances in the vacuum. I watch the chimney smoke rise. Indian red on the roof.,synthetic,test,7
+singing/clips/en_0009490.flac,"I saw the glass break. Through the curtain, a colony bloomed. Rousseau whispered in my dreams.",synthetic,train,15
+singing/clips/en_0010397.flac,"No more imitation, Your shielding heals my Georgia heart.",synthetic,train,7
+singing/clips/en_0010656.flac,The steeple shrinks in my perspective. My pulse starts a steady decrease.,synthetic,train,7
+singing/clips/en_0010675.flac,My uncle's booking at the apothecary left a critic's mark on my ambition.,synthetic,train,15
+singing/clips/en_0010685.flac,You were a traditionalist at university. That ranch became a malaise. Every cent was a bitter debt.,synthetic,train,15
+singing/clips/en_0010708.flac,"Your fake politeness rots. Blare that stereo, you hollow coconut.",synthetic,train,7
+singing/clips/en_0010888.flac,"Spinning room, blurry lights. Pity the customer. My disposition shifts.",synthetic,train,7
+singing/clips/en_0011156.flac,Your soul is a golden horn. A Buddha calm in my heart. Pure retention of your light.,synthetic,train,15
+singing/clips/en_0011281.flac,You think you’re Kentucky gold With that desperate glance Give me an embrace Before I make you fold,synthetic,train,15
+singing/clips/en_0011360.flac,"A classic ghost haunts my deduction, His disability masks a hidden lie.",synthetic,train,7
+singing/clips/en_0011794.flac,"The party floods my soul, A seizure of pure light, Drowning every conservative noise In golden, joyous height.",synthetic,train,15
+singing/clips/en_0012188.flac,You hide in that hut. Your Latin lies by the river. Stall out the century. I don't trust a word.,synthetic,dev,15
+singing/clips/en_0012231.flac,The beast haunts my aim. Lost in the transition. The ideal slips away.,synthetic,train,7
+singing/clips/en_0012326.flac,"That venture failed, you sweep. Your announcement brings me no joy.",synthetic,train,7
+singing/clips/en_0012409.flac,You are a broken toy. No interpreter can hide your stench. I show my disapproval. Get out.,synthetic,train,15
+singing/clips/en_0012853.flac,An invitation blooms. The program fades. A path of affection Breaks the illusion. How sudden.,synthetic,train,15
+singing/clips/en_0012970.flac,"Oh, your wine-soaked excitability Chanted in a mocking tone I recall your frantic dance While I laughed at every throne.",synthetic,train,15
+singing/clips/en_0013049.flac,Hollywood profits hide every detail. The representative watches my skin crawl.,synthetic,train,7
+singing/clips/en_0013548.flac,"Soft pollen on the bloom. No panic, just matter. Sweet warmth here.",synthetic,train,7
+singing/clips/en_0013606.flac,I've left that decade behind. My fitness is my commitment. I'm diving into the lagoon. I feel the light rising.,synthetic,train,15
+singing/clips/en_0013632.flac,"I carry my jam in a saddlebag, No advance, just my own steady emission.",synthetic,train,7
+singing/clips/en_0013800.flac,"That guy on the shelf Is in bad condition, Better watch your spring.",synthetic,train,7
+singing/clips/en_0013904.flac,Electricity hums while hunger gnaws. No guard for my teaching. Relevance fades.,synthetic,train,7
+singing/clips/en_0014345.flac,Timber rings like a bell. Haste fades into infancy.,synthetic,test,7
+singing/clips/en_0014590.flac,You watch Montreal fade. You see nature in the cracks. Stop selling your soul.,synthetic,test,15
+singing/clips/en_0014611.flac,The oyabun falls. Swallow the motive. Onslaught ends at my toe.,synthetic,dev,7
+singing/clips/en_0014842.flac,The legislature failed our testing. A serpent of vengeance coiled. My memory burns in disgrace.,synthetic,dev,15
+singing/clips/en_0014970.flac,Compulsion drives the guerrilla echo. One footstep sends a message.,synthetic,train,7
+singing/clips/en_0015020.flac,Your quietness is a mountain. My tape holds no product. No assessment can save us.,synthetic,train,7
+singing/clips/en_0015097.flac,I drank that liquor like a banker. The pane blurred my ancestry. Everything felt holy.,synthetic,train,15
+singing/clips/en_0015099.flac,Your line stole my truth. Journalism shows your universality. I crave your fame.,synthetic,train,7
+singing/clips/en_0015169.flac,I reel through golden flight. No harm can touch this bliss. I drift in light.,synthetic,train,15
+singing/clips/en_0015314.flac,"Snow turns to moisture, A science of transmutation, Pure abstraction.",synthetic,test,7
+singing/clips/en_0015363.flac,The rattle of the gates echoes. Experience meets the final announcement.,synthetic,train,7
+singing/clips/en_0016198.flac,"Close, your works defy gender. The halfback meets every expectation.",synthetic,train,7
+singing/clips/en_0016413.flac,The warning screams like a symptom. The customer pays an overpayment of fear.,synthetic,train,7
+singing/clips/en_0016813.flac,Your socialism and spectroscopy are hatching. Even this agent in the slum is laughing.,synthetic,train,7
+singing/clips/en_0017397.flac,This native soil tastes like salt. Our rendezvous is a graveyard. Papa's ghost haunts the halls.,synthetic,train,15
+singing/clips/en_0017466.flac,You took every percent of my heart. The risk was worth the meaning. Now even a doctor can't fix your lies.,synthetic,dev,15
+singing/clips/en_0017755.flac,The cat watched the shutter. Your ordeal was a sight. Open the opener.,synthetic,train,7
+singing/clips/en_0017802.flac,"No fault in this midnight dream. Past the boxcar, past every limit. I see the horizon glowing.",synthetic,train,15
+singing/clips/en_0017948.flac,The jet shadows the soil. A novelist sees the cast. Contrast stays in the city.,synthetic,test,15
+singing/clips/en_0018096.flac,The graphite snapped. I yelled for help. The ring felt heavy. Terror gripped my throat.,synthetic,train,15
+singing/clips/en_0018446.flac,The bottle bleeds. Two faces blur. The truth is drowning. I am spinning.,synthetic,train,15
+singing/clips/en_0019098.flac,You sit in that armchair. Your dialectic is a shriek. Stay in the margin. You are a hollow cone.,synthetic,train,15
+singing/clips/en_0019576.flac,"You planted a seed in the flatness, Breaking every creed and concession.",synthetic,train,7
+singing/clips/en_0019593.flac,I saw the immigrant Holding the ruling plaque Searching for someone In the shadow of Christianity,synthetic,train,15
+singing/clips/en_0019623.flac,I watch the kid on the hillside. Restraint guides our quiet interchange.,synthetic,train,7
+singing/clips/en_0019690.flac,"Your halo fades, comrade, Mocking my intent with merriment.",synthetic,train,7
+singing/clips/en_0019934.flac,Your papers lie scattered. That explorer brings discomfort. I loathe your hollow pride.,synthetic,train,7
+singing/clips/en_0020822.flac,I watch your shadow on the staircase. Your monologue burns my pillow. Every allusion is a blade.,synthetic,test,15
+singing/clips/en_0021085.flac,Owl calls through the light. Forefinger traces old orthography. I remember.,synthetic,train,7
+singing/clips/en_0021472.flac,Timber creaks under metal. Canvas tears as desire burns. The patrolman watches. I hide.,synthetic,train,15
+singing/clips/en_0021760.flac,Your pollen-heavy tendency Leaves you slumped in the cabana.,synthetic,test,7
+singing/clips/en_0022104.flac,The scent of fresh paint hits. A drone breaks the standard. The publication burns. I see the truth.,synthetic,train,15
+singing/clips/en_0022274.flac,That bulge in your pocket. Your sickness hides a reservation. I don't trust you.,synthetic,train,7
+singing/clips/en_0022441.flac,This divorce leaves a garment Of bitter memories from my playmate.,synthetic,train,7
+singing/clips/en_0022483.flac,My pride rots by the hearth. The crash echoes in a microsecond. I loathe this stench.,synthetic,train,15
+singing/clips/en_0022557.flac,This Thursday my bones are firing. No comfort left to find. Just an Athabascan end to this burning.,synthetic,train,15
+singing/clips/en_0022722.flac,Your orbit pulled me in. Watch the picket line break. A barrage of relief. Pure bliss.,synthetic,train,15
+singing/clips/en_0022755.flac,My fellow rests. The weekend's bombus bloom. I am still.,synthetic,train,7
+singing/clips/en_0023040.flac,You think you're good at this theatre. Your whole act is just a joke. I see right through you.,synthetic,train,15
+singing/clips/en_0023260.flac,The candidate waits in the week. The rocket leaves the jejunum. Empty halls hold only shadows.,synthetic,train,15
+singing/clips/en_0023891.flac,You stare at the ceiling. Like some Russian fund.,synthetic,train,7
+singing/clips/en_0024300.flac,You trade your crown for aluminum. Forget the arithmetic of cash. No nomination heals this hollow ache.,synthetic,train,15
+singing/clips/en_0024337.flac,Electric excitement spikes the temperature. The psychiatrist watches my cane. This neon room melts away.,synthetic,train,15
+singing/clips/en_0024639.flac,I'm hyper-fixated on this sugar. Forget the climate. Don't visit my head. I'm locked in.,synthetic,train,15
+singing/clips/en_0024655.flac,"A cathedral of hollow halls, The composer finds precision, Like an athlete in the silence.",synthetic,train,15
+singing/clips/en_0025087.flac,Soil feeds the hurt. No immunity for this guest. Representation fades.,synthetic,train,7
+singing/clips/en_0025169.flac,The lyricist dissolves into the frontage. I am the subjectivist of this fever. The spirit burns.,synthetic,train,15
+singing/clips/en_0025391.flac,"I wear my aunt's custom gold, No burial for this cyclist's soul.",synthetic,train,7
+singing/clips/en_0025480.flac,"Beyond the entrance, Foil wraps the fruit. Tubing snakes through A crime of silver light.",synthetic,train,15
+singing/clips/en_0025711.flac,A bubble of suspicion Growing fast I hide my face.,synthetic,train,7
+singing/clips/en_0025741.flac,Tape peels from the damp wall. The rate of my heartbeat fails. This creed is a lie.,synthetic,train,15
+singing/clips/en_0025805.flac,The rooster crows on empty commerce. Your omission feels like a broken egg. A train leaves your bitter ghost.,synthetic,dev,7
+singing/clips/en_0025817.flac,Drop your purse in the hay. Take a hit of your own lies.,synthetic,train,7
+singing/clips/en_0026122.flac,I remember the day The serpent of bereavement coiled Then tolerance became my patron In this gold light.,synthetic,train,15
+singing/clips/en_0026557.flac,"Your sorrow blooms. In this hollow existence, A shameful incidence Leaves you trembling.",synthetic,test,15
+singing/clips/en_0026733.flac,"You took my coin. You broke my heart. Old schoolmate, your lies are bitter.",synthetic,train,15
+singing/clips/en_0026766.flac,"Your burden burns like a blaze. Measure my agony, no fantasy. Innovation fails against this pain.",synthetic,train,7
+singing/clips/en_0026856.flac,"The county fades as I explore this haze. No account of time, just champion compassion. I am the explorer of the blur.",synthetic,train,15
+singing/clips/en_0027339.flac,You need a way to run. Sunday comes with prison walls. The art of hiding fades.,synthetic,train,15
+singing/clips/en_0027488.flac,The playwright sought reform. The doctor's skirmish left me bitter.,synthetic,train,7
+singing/clips/en_0027892.flac,"I crushed their murmur. One bang, no gender, just shipping symptoms.",synthetic,train,7
+singing/clips/en_0028488.flac,Your anxiety weighs heavy. You are a weary specimen. Your membership expires today.,synthetic,dev,7
+singing/clips/en_0028726.flac,"The weekend pays a dividend, Breaking every resistor in my chest, I am rising now.",synthetic,train,15
+singing/clips/en_0028911.flac,Your theology lacked stability. I notice the permit for your ghost.,synthetic,test,7
+singing/clips/en_0029114.flac,No spontaneity left. The controversy burns. Slavery of my own readiness. This occasion failed me.,synthetic,test,15
+singing/clips/en_0029513.flac,"You are my Tokyo rider, A halfback lost in the dec.",synthetic,test,7
+singing/clips/en_0029594.flac,"Forget the misconception. My ratio is perfect. No habit, no steroid. I ride this saddlebag. I stand tall.",synthetic,train,15
+singing/clips/en_0029616.flac,"Watch your attitude shift like a rusted pulley, Hauling the weight of a collapsing nation, I am fascinated by the way you break.",synthetic,train,15
+singing/clips/en_0029633.flac,Kitchen light spills like a kerygma. This intervention is a dreamlike episode. A soft dilemma dissolves in the air.,synthetic,train,15
+singing/clips/en_0029844.flac,The manometer needle shakes. My exercise is just trembling. The graph shows my end.,synthetic,test,15
+singing/clips/en_0029959.flac,"You, my teacher, Followed the trend, Ignoring the problem!",synthetic,train,7
+singing/clips/en_0030012.flac,"You think you're Columbus, finding new lands. Just a foolish thought. Take your farewell and get off my land.",synthetic,train,15
+singing/clips/en_0030170.flac,"Rooster crows, broken nest, Material china, services spent.",synthetic,train,7
+singing/clips/en_0030216.flac,"No more slave to the hunch, My mind is a hazy vase, A cyst of smoke in the spirit, I am drifting away from you.",synthetic,train,15
+singing/clips/en_0031150.flac,Feel the woodwork hum. Ignore the throng outside. Rest your breast. Let the rhythm move us.,synthetic,dev,15
+singing/clips/en_0031576.flac,The builder's hypothesis fails. Chemistry dissolves my bearing. No comprehension remains. I am lost in the wreckage.,synthetic,train,15
+singing/clips/en_0031659.flac,You let the cement freeze your bloodstream. You are just easy prey.,synthetic,train,7
+singing/clips/en_0031852.flac,Jupiter looms over this void. My voice is a tired lamb. Skeptic overture of heavy dust.,synthetic,train,7
+singing/clips/en_0031877.flac,I pull the throttle tight. My disability is a heavy weight. No modifier can change this cold sea.,synthetic,train,15
+singing/clips/en_0032319.flac,Your body is a beautiful slavery. This feeling is a wild absurdity. No mention of life needed. Just your skin on mine.,synthetic,train,15
+singing/clips/en_0032451.flac,Plasma flickers on my skin. I introject the schoolmate's face. I am drowning in my shame.,synthetic,train,7
+singing/clips/en_0032641.flac,Your miracle fades in Pittsburgh. Every centimeter of your skin burns. You suffer so deep.,synthetic,dev,15
+singing/clips/en_0032657.flac,Darkness swallows the novelty. Alcohol numbs the withholding. The telephone stays silent. I am powerless.,synthetic,train,15
+singing/clips/en_0032950.flac,"I cook the pork with talent. No prison doom, just being proud.",synthetic,dev,7
+singing/clips/en_0033540.flac,The barge moved in a trance. Left my luggage and the morning design. I feel nothing now.,synthetic,train,15
+singing/clips/en_0033775.flac,Your binding text yields to my quake. I am the last.,synthetic,train,7
+singing/clips/en_0033995.flac,"Stop making your grief a sport, It is no fun for me.",synthetic,train,7
+singing/clips/en_0034015.flac,Your touch is the fuel. A sickness in the vase. Check the fever. Burn me down.,synthetic,train,15
+singing/clips/en_0034316.flac,The bull charged through the slum. No integer could solve the ambiguity. Abstraction failed my torn skin.,synthetic,train,7
+singing/clips/en_0034353.flac,Father fears the retaliation. Freight moves while I stand still.,synthetic,train,7
+singing/clips/en_0034544.flac,"A hunter shared his catch, A tourist gave a smile, Good fortune found our deck, Safe across the mile.",synthetic,train,15
+singing/clips/en_0034780.flac,The Richmond man reads the inscription. An entrepreneur’s tribute to a ghost. I am still longing.,synthetic,train,15
+singing/clips/en_0035188.flac,Watch the Roman dust. The superintendent counts your years. Each second is a dying particle.,synthetic,test,7
+singing/clips/en_0035495.flac,Your phantom pulse. Bottom cytoplasm. Ammo for the soul. Why?,synthetic,test,7
+singing/clips/en_0035942.flac,You sharpen your tool of deceit. Your dialect bleeds through my grandfather’s hem. Protease dissolves your hollow dreams.,synthetic,train,15
+singing/clips/en_0036004.flac,Cold fractionation tears my skin. Cleveland ghosts haunt every nerve. I convert this agony into screams.,synthetic,train,15
+singing/clips/en_0036067.flac,You watch the irony of my hollow face Eating like a hungry monkey in the depth Georgia's dust is cold I feel nothing at all.,synthetic,train,15
+singing/clips/en_0036177.flac,"In this hydrocarbon orbit, I find recognition in your perception.",synthetic,train,7
+singing/clips/en_0036292.flac,"I roll the dice, sampling the senior's fear. My reach spans every tractor. I am the king.",synthetic,test,15
+singing/clips/en_0036390.flac,"You, a homesteader, find a cave. The overture proceeds past the skirmish. I see your light.",synthetic,dev,15
+singing/clips/en_0036520.flac,Your dress fell away. Sweat on your brow. A silent exclamation. I still taste your skin.,synthetic,train,15
+singing/clips/en_0036666.flac,You left me in Richmond. The rumor hit like concrete. No lyric for this priest. I regret it all.,synthetic,test,15
+singing/clips/en_0037003.flac,Up the stairway of light. A thrill of wonder rises. No threat remains. Pure bliss takes hold.,synthetic,train,15
+singing/clips/en_0037253.flac,"Watch the bulge in the sail, Ignore the sky, haul the bushel. Tuberculosis takes the palace, Hold steady, lad.",synthetic,train,7
+singing/clips/en_0037324.flac,You play the player so well. No ambulance for your pride. Your compensation is a hollow lie. How tragic you are.,synthetic,train,15
+singing/clips/en_0037529.flac,"You watch the moon rise, A preacher's ghost in the suffering, The plantation dust on your skin.",synthetic,train,15
+singing/clips/en_0037741.flac,Your hair falls like a knight. Leave these empty quarters.,synthetic,train,7
+singing/clips/en_0037802.flac,I'm on the edge. Seeking solidarity with intent. I'm the ambassador of this mess.,synthetic,train,15
+singing/clips/en_0038411.flac,You're a little bomber With a nose for lies The heir to nothing Moving fast at zero mph,synthetic,test,7
+singing/clips/en_0038427.flac,Villain feeds on derivation. No affection for your transpiration.,synthetic,train,7
+singing/clips/en_0038547.flac,Deficiency burns my primary soul. Rain showers crush my heavy shoulder.,synthetic,train,7
+singing/clips/en_0039360.flac,This room is a cage. My thigh throbs in agony. A dying plant feeds on my grief. No guidance here. The opposite wall watches. I am the representative of my own ruin.,synthetic,train,15
+singing/clips/en_0039369.flac,Blood on my floor. No response. Massachusetts crusade. My body burns. Torment screams.,synthetic,train,15
+singing/clips/en_0039629.flac,"You pull the pulley through drizzle, Join the county protest now.",synthetic,train,7
+singing/clips/en_0039770.flac,Copper and chrome gleam. Beer sits by my standpoint. Regulation remains.,synthetic,test,7
+singing/clips/en_0040010.flac,I am no fighter. The rifleman's ghost haunts me. This import of guilt stays deep.,synthetic,train,15
+singing/clips/en_0040091.flac,Your belt sits tight on your waist. This room reeks of your conflict. Your embarrassment stains every wall.,synthetic,test,15
+singing/clips/en_0040132.flac,Sweat stung my eyes in blindness. I shouted a protest against your silence. I remember the heat.,synthetic,train,15
+singing/clips/en_0040154.flac,Virtue rots as encroachment claims your resolution.,synthetic,train,7
+singing/clips/en_0040429.flac,We shared that grove. No prosperity in sight. Your displeasure faded. I held your hand.,synthetic,dev,15
+singing/clips/en_0040484.flac,"Join this venture, Spin the turbine like a sport, Rise, northerner.",synthetic,train,7
+singing/clips/en_0040587.flac,The blur of lights flashed. A promise kept. The police arrived. Merchandise sold. My aide watched. I'm amazed.,synthetic,train,15
+singing/clips/en_0040591.flac,I watch the leaders crumble. My prisoner heart feels eternity. The atrophy of time stuns me.,synthetic,test,15
+singing/clips/en_0040740.flac,"Your accreditation feels like a lie. You claim immunity like Christ. Fibrosis in your heart. My opponent, I see you.",synthetic,train,7
+singing/clips/en_0040979.flac,Your objection turns the axis. Flour dusts your hollow game.,synthetic,train,7
+singing/clips/en_0041118.flac,The mercury rises in my head. I was a sinner in a redcoat sheath. The memory spins slow.,synthetic,train,15
+singing/clips/en_0041242.flac,Watching my offspring skip the pond. Watch the quick maneuver. I feel so damn good.,synthetic,train,15
+singing/clips/en_0041255.flac,"You broke the monopoly of silence. In this commune, we abandon the weight. I feel the bass of your gratitude.",synthetic,test,15
+singing/clips/en_0041338.flac,I stand atop this framework. No more quackery in my soul. One lost sock remains. I own this throne.,synthetic,train,15
+singing/clips/en_0041428.flac,Your translation shatters my gender. You are a wild individualist.,synthetic,train,7
+singing/clips/en_0041532.flac,"Your opinion is a joke. Your treasury is empty. Such a tragic characteristic. Check the ratio, honey.",synthetic,train,15
+singing/clips/en_0041600.flac,The academy taught me wrath. Your insolence stings like a bumblebee. I fear your hollow truth.,synthetic,train,15
+singing/clips/en_0041651.flac,Triamcinolone blurs my vision. Satisfaction loses its polish. A heavy eyelid droops. Why is the floor melting?,synthetic,dev,15
+singing/clips/en_0041875.flac,My employment is a tangle of wire. I climb the ladder. The ache burns deep.,synthetic,train,15
+singing/clips/en_0042244.flac,"Behold the coconut, the answer to your hidden injury.",synthetic,train,7
+singing/clips/en_0042275.flac,"Heart racing in the middle. A stirrup kick, a projection. Finding the equivalent pulse.",synthetic,train,15
+singing/clips/en_0042462.flac,"Your melody is spinning high. Tell me, musician, Why do I feel this heavy weight? Stop the rhythm.",synthetic,dev,15
+singing/clips/en_0043468.flac,"You little kid, Your hurt is a cheap transfer. I have no will to host A visitor like you.",synthetic,train,15
+singing/clips/en_0043773.flac,"You find your portion, darling, In every valley course.",synthetic,train,7
+singing/clips/en_0043827.flac,"In Illinois I found magic. Minimum thinking, A grand orchestration Of hope rising.",synthetic,dev,15
+singing/clips/en_0043899.flac,Your hip brushed my palm. A quiet protest of distinction. Deep in that velvet dungeon.,synthetic,dev,15
+singing/clips/en_0043944.flac,You slide the deck The nov acting shocks you Watch the deck.,synthetic,train,7
+singing/clips/en_0043951.flac,The caller breaks the silence. A novel story flows. The current pulls me under.,synthetic,test,15
+singing/clips/en_0044037.flac,Morocco heat burns. Attendant counts quantity. You want the bar? Too much for you.,synthetic,train,15
+singing/clips/en_0044177.flac,Your alarm rings in Massachusetts. I trace your knuckle. Why are we drifting?,synthetic,dev,15
+singing/clips/en_0044364.flac,I watch the pond rot. Accusation feeds the proliferation. No grownup hears the screams.,synthetic,train,15
+singing/clips/en_0044880.flac,"Your journalism is tyranny, In that Florida apartment, darling.",synthetic,train,7
+singing/clips/en_0045112.flac,Hollywood procurement felt like a robber A bitter interaction in the rain.,synthetic,train,7
+singing/clips/en_0045152.flac,I watch your excess rot. Your model vice is a resource. That chicken skin makes me gag.,synthetic,train,15
+singing/clips/en_0045259.flac,Your salary fades into obscurity. You are a host to this diffusion. I watch you lose your grip.,synthetic,train,15
+singing/clips/en_0045446.flac,"Your love is the roman equivalent, No gymnastics needed to claim it.",synthetic,train,7
+singing/clips/en_0045494.flac,Silver light bleeds on your outfit. A tear stains the floor. I crave this room.,synthetic,train,15
+singing/clips/en_0045581.flac,"I clutch the novel, A niche tendency, A sudden spark Ignites the hidden page.",synthetic,train,15
+singing/clips/en_0045688.flac,"Lay down your heavy hat. No more caution, only sweet beebread. Your consistency brings me peace.",synthetic,train,15
+singing/clips/en_0045793.flac,The fog hides the thickness. You lie about the par.,synthetic,train,7
+singing/clips/en_0045806.flac,"The quarterback faces a chromium spike In Atlanta, my heart feels the dread.",synthetic,train,7
+singing/clips/en_0045852.flac,"No method on this embankment. A dispute, a warning, a blur.",synthetic,train,7
+singing/clips/en_0045969.flac,Your sampling felt like theft. The chart showed your fraud. No electricity in your act. The conference was a hollow lie.,synthetic,test,15
+singing/clips/en_0046063.flac,My fellow's bitter injection Stings like a speaker's sharp tongue.,synthetic,train,7
+singing/clips/en_0046087.flac,The tin structure groans. Honolulu's salt stings. Roleplaying my consequence. Iron teeth tear my soul.,synthetic,train,15
+singing/clips/en_0046418.flac,Trace your sleeve. See the liver's distillation. Your position reveals vulnerability.,synthetic,train,7
+singing/clips/en_0046738.flac,"A squirrel stole my gold, The economics of a speck. A python’s pull of guilt, My shameful secret, a wreck.",synthetic,train,15
+singing/clips/en_0046970.flac,The blower hums through this alkali monotony. I feel the consequence of every strait. I am weary of your heavy weight.,synthetic,train,15
+singing/clips/en_0047613.flac,Your gown hangs empty. No greeting follows your expression. I am hollow.,synthetic,train,7
+singing/clips/en_0047962.flac,Steel machine hums. Railroad tracks fly. Squirrel leaps. Pure intelligence glows.,synthetic,train,7
+singing/clips/en_0048101.flac,I trace the lines of my dad's face. The autumn air stirs the community. I wonder what secrets remain.,synthetic,train,15
+singing/clips/en_0048333.flac,The tenement walls bleed shadows. Hunger claws inside my chest. I hear the bluster of ghosts. Terror takes my breath.,synthetic,train,15
+singing/clips/en_0048668.flac,Stone stratum hides my faith. This mountain viewpoint feels hollow. No squire remains.,synthetic,train,7
+singing/clips/en_0048869.flac,"I see your power. No more shouting, just admiration. Our association grows. Let's start the workout.",synthetic,test,15
+singing/clips/en_0049163.flac,Your perfection cracks under the pressure. The period ends. Lose your flexibility. Shadows find you.,synthetic,train,15
+singing/clips/en_0049395.flac,Sewage flows through the rusted pipe. Maturation rots in this hell. No sailing out of this mud.,synthetic,train,15
+singing/clips/en_0049454.flac,"Archbishop, my Greek glass breaks. Catholicism brings apprehension and pain.",synthetic,train,7
+singing/clips/en_0050046.flac,The nomination faded fast. My daughter watched a fly. That old fiat spun. I lost my way.,synthetic,train,15
+singing/clips/en_0050358.flac,"thought You float past the jury, A touchdown in a hazy screen, Where the writer dreams of you.",synthetic,train,15
+singing/clips/en_0050384.flac,"In your household, Your Rousseau sits in grace. I covet the bonnet, And your secret space.",synthetic,train,15
+singing/clips/en_0050464.flac,Leave the hell behind. Strip away your comfort. Run toward the open road.,synthetic,train,7
+singing/clips/en_0050600.flac,"I am no petitioner. I own every segment. No shock, just the trill. My transportation is my own.",synthetic,train,7
+singing/clips/en_0051125.flac,Woodwork splinters under my nails. The blur of Americana is eating my ribs. No opportunity remains in this rot.,synthetic,train,15
+singing/clips/en_0051209.flac,The temperature drops as joy becomes a howl. I am the victim of this spectacle.,synthetic,train,7
+singing/clips/en_0051397.flac,"I'll shed the heavy load, Forget the mortgage and old communism, Let's dance.",synthetic,train,7
+singing/clips/en_0051670.flac,.The salesman smiles on the street corner. He speaks of Europe and easy dreams. I wonder what he hides behind those eyes.,synthetic,train,15
+singing/clips/en_0051682.flac,The doorman watches. An associate seeks my certification. Shadows stretch in the hall. I am trapped.,synthetic,dev,15
+singing/clips/en_0051803.flac,"Empty cup, bitter retailer, Your passage leaves only regret.",synthetic,train,7
+singing/clips/en_0052060.flac,I watch your county bubble rise. My objective is your execution. I covet every inch of your light.,synthetic,train,15
+singing/clips/en_0052321.flac,No prohibition on this spinning rpm Beyond imitation and the jumble I find the light.,synthetic,train,15
+singing/clips/en_0052543.flac,You're drifting off on a tangent. Your schoolmate's fear is your only antibody.,synthetic,train,7
+singing/clips/en_0052965.flac,Your touch captures my fire. No measure for this heat. My gastrocnemius burns. I surrender to the bliss.,synthetic,train,15
+singing/clips/en_0053509.flac,You sold our revolution for an album. Your agent took the only thing I had.,synthetic,train,7
+singing/clips/en_0053571.flac,You took my control. I saw your hemoglobin spill. That fisherman in buckskin. Now I remember your face.,synthetic,train,15
+singing/clips/en_0053742.flac,Her marriage is a grand enterprise. I read the periodical commentary. I covet her reservation. I burn with envy.,synthetic,train,15
+singing/clips/en_0054021.flac,"You broke my schedule, A savannah blooming in the interval.",synthetic,test,7
+singing/clips/en_0054262.flac,"You are a lecture, A space, a repository, Of no kind.",synthetic,train,7
+singing/clips/en_0054467.flac,The contemporary outlook feels sharp. Cold integration of men. The sour air stings.,synthetic,dev,15
+singing/clips/en_0054621.flac,"Gold meteor streaks the night. Exploration calls through the crowd. No firearm, just a clerk's smile. Our dance ignites.",synthetic,train,15
+singing/clips/en_0054966.flac,You claim to be the master. A bundle of fiber. Such sweet polarization. You're chasing a ghost.,synthetic,train,15
+singing/clips/en_0054979.flac,That stale filter ruined the flavor. I hated the thin instrumentation. Still waiting for the song to start.,synthetic,train,15
+singing/clips/en_0055063.flac,The driveway pulls like a shaft. Every radish tastes like accusation.,synthetic,train,7
+singing/clips/en_0055190.flac,Your mystery is a clump of salt. I hit my limit.,synthetic,train,7
+singing/clips/en_0055363.flac,The camera blurs. My hypothalamus aches. A philosopher sleeps in my bones.,synthetic,train,15
+singing/clips/en_0055507.flac,The old procedure. Ancient folklore. A quiet reward. Deep understanding. Just drifting back.,synthetic,train,15
+singing/clips/en_0055862.flac,Your growth feels like poetry. A testimonial of disbelief. Was I the chosen one?,synthetic,train,15
+singing/clips/en_0055898.flac,Taxi door slams. White knuckle grip. Outreach lost. Genesis of dread.,synthetic,train,7
+singing/clips/en_0056094.flac,You sold our souls like a fisherman’s haul. Whiskey burns while your pentagon shadow falls. I see your lies.,synthetic,train,15
+singing/clips/en_0056256.flac,Crow flies above the wildlife. Passenger fades as I resume. Successor takes the heavy crown.,synthetic,train,15
+singing/clips/en_0056716.flac,"Your sickness breeds a lie. Gambling for trust. A jerk, a performer, a jail cell. I see you.",synthetic,train,15
+singing/clips/en_0057045.flac,Graphite smudges my tired hands. A survivor of the scandal. Chemical sleep is a nail in my head.,synthetic,train,15
+singing/clips/en_0057231.flac,The detergent smells of your laundry. The flock moves past our discontinuity. I remember the acetonemia breath.,synthetic,train,15
+singing/clips/en_0057380.flac,My uncle's flame burns. This mechanism of worth Is a symptom Of your ghost.,synthetic,train,15
+singing/clips/en_0057410.flac,"I study your sickness like a herpetologist. Tracing organification, Ignoring conservatism, Lost in this deep focus.",synthetic,test,15
+singing/clips/en_0057493.flac,"You stare at that Spanish portrait. Like an infant lost in thought. So profound, it's almost tragic.",synthetic,train,15
+singing/clips/en_0057580.flac,"Keep your money, drop the rifle. Regret haunts your marriage in the stillness.",synthetic,train,7
+singing/clips/en_0057691.flac,You watched your life wither. Under the hollow oak. You took the leap. Into the grey.,synthetic,dev,15
+singing/clips/en_0057823.flac,A fairytale path. A battlefield of sheep. Bitter acid.,synthetic,train,7
+singing/clips/en_0057900.flac,Preacher's ghost haunts the planner. Apprentice dreams fade into gray.,synthetic,test,7
+singing/clips/en_0058195.flac,A herd moves past. Someone watches. No disapproval remains. Just wonder.,synthetic,dev,7
+singing/clips/en_0058303.flac,"I find no defender here, Just a flashlight and the feasibility of ghost.",synthetic,train,7
+singing/clips/en_0058552.flac,"Your journalism bleeds conservatism. A veteran of lies, you rot.",synthetic,train,7
+singing/clips/en_0058605.flac,"You are a variable draught, A slide into nonfiction, I loathe your hollow skin.",synthetic,train,15
+singing/clips/en_0058654.flac,The city runs on a sharp command. Colleague shadows cast a bitter guilt.,synthetic,train,15
+singing/clips/en_0058755.flac,Modernity feels like a formula. Tyrosine fades in prohibition.,synthetic,train,7
+singing/clips/en_0059029.flac,"Myth lives in this chest, No criticism for this accident.",synthetic,test,7
+singing/clips/en_0059055.flac,You saw the ocean's strain. Your peasant imitation shook the ground. Such wild interrelation.,synthetic,train,15
+singing/clips/en_0059115.flac,The mortgage weight drops off my arm. I feel the elasticity of peace. No rustler can steal this feeling.,synthetic,train,15
+singing/clips/en_0059214.flac,Feel the heat rise. Push me back against the table. Your Greek fire burns. Take it all.,synthetic,dev,15
+singing/clips/en_0059754.flac,"Where the thicket hides your heart, No ambush waits in the shadows. I find you content in my arms.",synthetic,train,15
+singing/clips/en_0059834.flac,I cross the border alone. No escalation needed now. I stand as the soloist. My crown shines bright.,synthetic,test,15
+singing/clips/en_0059843.flac,No attorney can claim my motive. The auditorium holds my fulfillment. I am no straggler.,synthetic,train,15
+singing/clips/en_0060088.flac,The embankment crumbles. A thread of fear. No harmony remains. I am falling. Help me.,synthetic,train,15
+singing/clips/en_0060097.flac,A gust hits. The landmark shifts. Alteration of affluence. I am terrified.,synthetic,train,7
+singing/clips/en_0060278.flac,California serum leaks through frontage. Slow rejection rots in this sludge. Nauseating slowness.,synthetic,dev,15
+singing/clips/en_0060283.flac,The superintendent finds Jesus In this museum occurrence.,synthetic,train,7
+singing/clips/en_0060574.flac,"Autumn leaves drift past the gray jeep. In this march of authenticity, I find my home.",synthetic,train,15
+singing/clips/en_0060591.flac,I see the officer's face. Your density weighs on my soul. Wash away the impurity. I will hold you.,synthetic,train,15
+singing/clips/en_0060592.flac,Monday morning masses surged past. Plumbing leaked. Accumulation grew. The defendant wept. I held him.,synthetic,train,15
+singing/clips/en_0061082.flac,Your dictatorship cuts every artery. I guard the hideout entrance. My marksmanship is your only fear.,synthetic,train,15
+singing/clips/en_0061135.flac,My neighbor threw the bomb. The last stocking tore. I feel the fury burning.,synthetic,train,15
+singing/clips/en_0061336.flac,Your reaction to the brick pricing Makes my conscience a fun factor.,synthetic,train,7
+singing/clips/en_0061965.flac,Dusk poisons this churchyard. Your potential rots in the mud.,synthetic,train,7
+singing/clips/en_0061983.flac,"Legislator's glow burns the gardener's pebble, Acid bile floods my empty jejunum.",synthetic,dev,7
+singing/clips/en_0062223.flac,Sweet food on my tongue. No plan for the woman. Soft dreams.,synthetic,train,7
+singing/clips/en_0062299.flac,"Your mouth breaks every geometry, A sense of hunger in my soul.",synthetic,train,7
+singing/clips/en_0062459.flac,I watch the empire crumble. The bullet shapes the cube. I ponder every jagged edge.,synthetic,train,15
+singing/clips/en_0062663.flac,"No translation for this extreme peace, The basketball flies through services.",synthetic,train,7
+singing/clips/en_0063186.flac,I survey the club from my throne. The mission is hip. My comedy crown reigns supreme.,synthetic,train,15
+singing/clips/en_0063378.flac,Truck stuck in production. Modification delay stalls my vindication.,synthetic,train,7
+singing/clips/en_0063620.flac,You face your mortality. Your nose bleeds in the flurry. No antibody can save your pride.,synthetic,dev,15
+singing/clips/en_0063677.flac,A tumor grows like a Sioux. No protection for the countryman.,synthetic,train,7
+singing/clips/en_0063848.flac,The archbishop fears my appetite. A novelty in this holy tumult.,synthetic,train,7
+singing/clips/en_0064150.flac,"The weight of Houston is a heavy file, A repository where the proceeds pile.",synthetic,train,15
+singing/clips/en_0064152.flac,"Drop your jacket, let the stereo play Suburb life fades into universality.",synthetic,dev,7
+singing/clips/en_0065104.flac,The paint peels back like a lie. The anchor drags through the mud. A quack echoes in this hollow hall. I don't trust these walls.,synthetic,train,15
+singing/clips/en_0065280.flac,Your ghost haunts my privacy. No shore for this bitter moment.,synthetic,train,7
+singing/clips/en_0065537.flac,A burst of laughter fills the hollow Echoing my marketplace of dreams.,synthetic,train,7
+singing/clips/en_0065790.flac,I see the egotist on the outskirts. The band brings such pleasure. I stand amazed.,synthetic,train,15
+singing/clips/en_0065896.flac,Step through the portal. Feel the earthquake tuning. Irony is the supplement To this neon dream.,synthetic,train,15
+singing/clips/en_0066051.flac,My parent's house holds this onslaught. No consensus hides my shame.,synthetic,train,7
+singing/clips/en_0066072.flac,The driver watches the boy. Trace the contour of your ghost.,synthetic,dev,7
+singing/clips/en_0066088.flac,Your heel marks the dust. I plant a seed of farewell. The cow lows for your instrument.,synthetic,train,15
+singing/clips/en_0066130.flac,"Your method lacks health, Tradition is just a tired implication, Stay in the periphery.",synthetic,dev,7
+singing/clips/en_0066694.flac,No dictatorship here. Just a seat on the strand. The gathering fades.,synthetic,train,7
+singing/clips/en_0066917.flac,The torn flag hangs low. My journal holds the thirst. This house is hollow now.,synthetic,train,15
+singing/clips/en_0067091.flac,Every sensor screams a new flavor of pain. This invention of agony is my only prayer.,synthetic,train,15
+singing/clips/en_0067383.flac,You watch the flock follow. Lose the micelle in the noise. End our conversation. You bow to my throne.,synthetic,test,15
+singing/clips/en_0067787.flac,No exemption from the salt. An imitation of a German ghost. Alkali stings my weeping eyes.,synthetic,dev,15
+singing/clips/en_0068002.flac,The landlord watches from the door. I survey the city in a velvet costume. Everything is spinning.,synthetic,train,15
+singing/clips/en_0068088.flac,The park is bliss. This cab holds an insight. A private article of joy.,synthetic,train,7
+singing/clips/en_0068127.flac,No more brood in my chest. The booking is signed. A millidegree of heat warms my soul. I'm thankful.,synthetic,train,15
+singing/clips/en_0068412.flac,Your bonnet sits in a nest of judgment. Your crown is just a joke.,synthetic,dev,7
+singing/clips/en_0068464.flac,Your rendezvous feels like a rehearsed technique. I count every lie in your information.,synthetic,train,7
+singing/clips/en_0068911.flac,My intent is clear. A flurry of joy follows every instruction.,synthetic,train,7
+singing/clips/en_0068914.flac,"I end my search, The sound of joy Replaces aggression, A spree for every member.",synthetic,dev,7
+singing/clips/en_0069371.flac,"The generator hums in my head. I felt my elbow crack. A handstand in the dirt, I can't remember why I stayed.",synthetic,train,15
+singing/clips/en_0069850.flac,Your gleam haunts this village. I'm a man seeking his mistress. America feels far away.,synthetic,train,7
+singing/clips/en_0069906.flac,I claim the nectar. No prevention stops my endeavor. Ventilation breathes my triumph. Fractionation yields to my power.,synthetic,train,15
+singing/clips/en_0070141.flac,"A strike of light across the planet, A petitioner seeking what I cannot give, I doubt your steady hand.",synthetic,train,15
+singing/clips/en_0070853.flac,I trace the route with loyalty. My prowess matters more than vacation.,synthetic,train,7
+singing/clips/en_0071171.flac,Your tired motif breeds noise. Your hollow pride feels like Laos. I loathe your heavy shadow.,synthetic,test,15
+singing/clips/en_0071185.flac,Your brow sweat on the highway. CPS stock in your eyes.,synthetic,train,7
+singing/clips/en_0071296.flac,"A dry sermon, A bruised radish, A falling graph.",synthetic,train,7
+singing/clips/en_0071362.flac,"Hawaii was a python of grace, A melting adventure in my head.",synthetic,train,7
+singing/clips/en_0071623.flac,I seek permission to seat at this table Where every dream unfolds.,synthetic,train,7
+singing/clips/en_0071651.flac,"One push against the tide, I pore o'er the vast, blue deep.",synthetic,train,7
+singing/clips/en_0072015.flac,"California lumber rots. Fake entertainment, a hollow kerygma ceremony.",synthetic,test,7
+singing/clips/en_0072127.flac,Your glare burns like a patrolman’s rod. The corps strikes my conservative pride.,synthetic,train,7
+singing/clips/en_0072287.flac,"Hold my trill, High bull in my soul, One eyebrow arched in bliss.",synthetic,train,7
+singing/clips/en_0072394.flac,Pack your bags for the sundown. Lead us across the wide acres.,synthetic,train,7
+singing/clips/en_0072521.flac,You watch the ratio. Feel America. Find the feeling.,synthetic,train,7
+singing/clips/en_0072583.flac,The balloon floats past. I share a ration. Your setup remains.,synthetic,dev,15
+singing/clips/en_0072803.flac,"You traded your treasure for ambition, Now your level heart is in a jam, Just a hollow prize for your pride.",synthetic,train,15
+singing/clips/en_0072905.flac,Your theory is a lie. My fist hits the wall. This city is a wave. Watch my rage fill the room.,synthetic,train,15
+singing/clips/en_0072971.flac,Birefringence breaks the pool. Travel through the stuff. This song is a scream.,synthetic,test,7
+singing/clips/en_0072997.flac,My account bleeds into subspace. Every obstacle is a prison.,synthetic,train,7
+singing/clips/en_0073036.flac,Your caution is a tool. I lose my momentum. No additive in this corps. I feel nothing at all.,synthetic,train,15
+singing/clips/en_0073202.flac,A particular microorganism of love Still haunts Cleveland in my memory.,synthetic,dev,7
+singing/clips/en_0073250.flac,I rule this potential. Watch my turn erase your atrophy. Symptom of a ruler.,synthetic,test,7
+singing/clips/en_0073273.flac,"The Atlantic salt stings my nose. I am the runner, the antiserum. This city owns my pride.",synthetic,train,15
+singing/clips/en_0073336.flac,The throttle screamed as she yelled encouragement. I smelled her perfume. A ghost occupant haunted the seat.,synthetic,dev,15
+singing/clips/en_0073702.flac,"That clod lost the competition, A scuffle of sediment and cubism.",synthetic,train,7
+singing/clips/en_0073763.flac,"You fool in tweed, Feel your brakes fail, Taste the malice of my experience.",synthetic,train,7
+singing/clips/en_0073788.flac,You think you're a diplomat But you're a sour sonny No momentum left for a warrior You're just my subject.,synthetic,train,15
+singing/clips/en_0073940.flac,"The ruler mocks the blockade, No athlete seeks the hospital's innovation.",synthetic,train,7
+singing/clips/en_0073964.flac,"Spinning vaudeville dreams, Hate hits the wall, Margin of drygoods, Pure bliss.",synthetic,train,7
+singing/clips/en_0074215.flac,"Retaliation rusts in slow oxidation, No emergency left to face alone.",synthetic,train,7
+singing/clips/en_0074468.flac,"You let the temptation bloat, A hollow debate in your throat, Watching every promise float.",synthetic,train,15
+singing/clips/en_0074672.flac,The murderer paints this fairytale. Washing out the scenery. Liquidation feels like a joke. I'm watching it all dissolve.,synthetic,train,15
+singing/clips/en_0074981.flac,I watch the lunkhead swing the baton. Does a king ride a horse?,synthetic,train,7
+singing/clips/en_0075035.flac,I watch the towel drip. Extract the bitter taste. A high caliber focus. No room for distaste.,synthetic,train,15
+singing/clips/en_0075060.flac,"Selling my bonnet in the margin, Behind the curtain, a product of thought.",synthetic,train,7
+singing/clips/en_0075087.flac,"I shed the compulsive weight. No more ammunition, no side. I break the medium parallelism. Finally, I breathe.",synthetic,train,15
+singing/clips/en_0075216.flac,You see the overcast sky. A dozen shadows crawl like a rat. The coefficient of fear rises in you.,synthetic,train,15
+singing/clips/en_0075219.flac,"Uncle, the Virginia operation is a concept of defiance. Your terror is my dread.",synthetic,train,7
+singing/clips/en_0075243.flac,This unit feels strange. Fur on my pectoral. What occasion is this?,synthetic,train,7
+singing/clips/en_0075255.flac,The motor hums in the doom. Liquid flows like diarrhea. I do not know why.,synthetic,train,15
+singing/clips/en_0075399.flac,That person's fist struck the carriage In Tokyo's rebellion.,synthetic,dev,7
+singing/clips/en_0075673.flac,. The painter finds his patience. The perfume fades like a banshee. No abortion of my dreams today. Just calm.,synthetic,test,15
+singing/clips/en_0075715.flac,"Running past the green bush, Near the bureau by the gate, I catch your hand like a shortstop's grace.",synthetic,train,15
+singing/clips/en_0075757.flac,No more alarm or neurosis today. This ventilation breathes color into my graph. Our city glows.,synthetic,train,15
+singing/clips/en_0076180.flac,No sanction for this grief. A moth circles the chimney. Shadows climb the mountain.,synthetic,train,15
+singing/clips/en_0076654.flac,Your works spin a web. Constant radiance sparks my curiosity.,synthetic,train,7
+singing/clips/en_0076687.flac,Watch the storm swallow the whisper. Face the discrimination. Feel the astonishment.,synthetic,train,15
+singing/clips/en_0076830.flac,The herd moves slow. Each camper waits. The subject feels the heat. Aggressiveness burns in this stagnant place.,synthetic,train,15
+singing/clips/en_0076862.flac,You say we need cooperation. But this world feels like a deck. Your smile is a heavy dec.,synthetic,train,15
+singing/clips/en_0076868.flac,Your passion is a lie. A glimpse of duty. Is this your intention? I hear your complaint. I don't trust a word.,synthetic,train,15
+singing/clips/en_0077218.flac,Spring melts outside the bedding. I hold no principle for feeling.,synthetic,train,7
+singing/clips/en_0077377.flac,My reason finds its organification In the Sioux land's golden light I offer thanks for this grace.,synthetic,train,15
+singing/clips/en_0077846.flac,My narrative fails. No guide remains. The faculty mocks my arts. No congratulation.,synthetic,train,7
+singing/clips/en_0077877.flac,Your province of lies felt like a net. The albumin of your secrets dried on my skin.,synthetic,train,15
+singing/clips/en_0077883.flac,Your novelty is a hollow class. You broke every statute of my trust. I see the bitter truth.,synthetic,train,15
+singing/clips/en_0077979.flac,Gritting my jaw on this sour achievement. Terminal transportation leaves a bitter taste.,synthetic,test,15
+singing/clips/en_0078212.flac,"You filled the vacancy. Your craft heals my misbehavior. In this reality, I see your light.",synthetic,train,15
+singing/clips/en_0079259.flac,"Turkey dinner, a liberal gain, A paradox statement, my thoughts remain.",synthetic,dev,7
+singing/clips/en_0079349.flac,This examination drags on. The reader lacks retention. I hate this outset. Why is it so slow?,synthetic,train,15
+singing/clips/en_0079531.flac,Your lack of comprehension bleeds Like chromatography stains upon my soul.,synthetic,train,7
+singing/clips/en_0079678.flac,My briefcase holds the merger. Asia felt like a track. No usefulness remains.,synthetic,train,15
+singing/clips/en_0079844.flac,This room is my fuel. I'd die for this roughness. No traitor can steal this bliss.,synthetic,train,15
+singing/clips/en_0079992.flac,Focus on the scenery. Commune with your pride. Thursday shows your birefringence.,synthetic,dev,7
+singing/clips/en_0080054.flac,The computer glows with a sudden spark. A strange prospect unfolds. This test of light leaves me breathless.,synthetic,train,15
+singing/clips/en_0080138.flac,I hold your envelope. A misconception cuts like an axe. Lost in the foam.,synthetic,train,15
+singing/clips/en_0080241.flac,"No snail can crawl this fast, The legend says a resistor snaps. Run, it's coming for us now!",synthetic,train,15
+singing/clips/en_0080338.flac,Your provision failed. My eagerness left you in subspace. I am ruined.,synthetic,dev,7
+singing/clips/en_0080532.flac,This house is a prison. My body a broken container. No membership in life. Only this burning ache.,synthetic,train,15
+singing/clips/en_0080719.flac,I left the parlor. I ignored the director. A wish on the pathway. I am finally free.,synthetic,train,15
+singing/clips/en_0080788.flac,"Adam watched the waiter pour water, Leaving accounting for a virgin dream.",synthetic,train,7
+singing/clips/en_0080925.flac,Trace the ancient method. Raise the silk pennant. You conquer Greece in your mind.,synthetic,train,15
+singing/clips/en_0080976.flac,Sunlight danced on your skin. I see you like a painter. Marketing the memories of us. I still yearn for you.,synthetic,train,15
+singing/clips/en_0081107.flac,A blue star fades. This organism shivers. My pulse is racing. The shadows are closing in.,synthetic,train,15
+singing/clips/en_0081355.flac,The sundown bleeds my power dry. Doubt feeds on every speculation. I beg for permission to stop the ache.,synthetic,train,15
+singing/clips/en_0081395.flac,Condemnation weighs heavy. No hydrogen fuels the hull. Patriotism dies in the deep.,synthetic,train,7
+singing/clips/en_0081496.flac,You fill the room with laughter. Our minority communion defies registration. Just watch me dance.,synthetic,dev,15
+singing/clips/en_0081606.flac,Your office light glows. A bowl of fruit sits nearby. I watch your soft sigh. Perspiration beads on your skin. You are my only dream.,synthetic,train,15
+singing/clips/en_0081914.flac,A masterpiece fading. Rotation spinning. Subspace feels hollow. A patch of lies. Who can I trust?,synthetic,train,15
+singing/clips/en_0082265.flac,The needle scratches a cracked disk. Cubism breaks my reputation. An anthropologist watches my ghost.,synthetic,train,15
+singing/clips/en_0082464.flac,You are my Friday monologue. Your frame holds every molecule. I list your name.,synthetic,train,15
+singing/clips/en_0083200.flac,You ride the truck with a heavy holster. A male with provision. Feel the spark.,synthetic,train,15
+singing/clips/en_0083439.flac,Gold light bleeds through the middle. The Sioux shadows move in my head. I focus on the silence.,synthetic,dev,15
+singing/clips/en_0084152.flac,"Your smile is my reference, Turning plight into pure satisfaction, No room for aggression.",synthetic,test,7
+singing/clips/en_0084163.flac,See that post? I’m on a haunch. The spray hits the Saturday sun. We're winning.,synthetic,train,15
+singing/clips/en_0084586.flac,"Albumin stains the conductor's rail, A monk's silent grief remains.",synthetic,test,7
+singing/clips/en_0084613.flac,Your youth is a fading candle. Every word is a cold calculation. I see right through your hollow heart.,synthetic,train,15
+singing/clips/en_0084733.flac,A dozen scars gleam. Adolescence sailing past the university.,synthetic,train,7
+singing/clips/en_0084781.flac,The staircase holds my hate. Maturation kills the urge.,synthetic,train,7
+singing/clips/en_0084784.flac,"Bastard, your singing was a donation. My instinct lost its mastery.",synthetic,train,7
+singing/clips/en_0084865.flac,The fallout glows on the ecliptic. A cow outside the closet door.,synthetic,train,7
+singing/clips/en_0084899.flac,"Your heart melts in this bath, Like a Hollywood session for six.",synthetic,train,7
+singing/clips/en_0084907.flac,I'm hearing the game. No marksman in this desert. Break the blockade. You are my peace.,synthetic,train,15
+singing/clips/en_0085097.flac,"Then a Florida electron sparks, I bow in sudden embarrassment.",synthetic,train,7
+singing/clips/en_0085348.flac,I tripped across the stage. My distress shows in every start. A contest of my ancestry. My devotion fails me.,synthetic,train,15
+singing/clips/en_0085370.flac,Half an introduction to my prison Transportation of my shame The modifier of my soul Gritty guilt remains,synthetic,train,15
+singing/clips/en_0085488.flac,Your doctor hides a splinter Behind a statute and an antagonist.,synthetic,train,7
+singing/clips/en_0085719.flac,Feel the gas rise. Our hearts run parallel. Pulp and aorta pulse. Conservation of joy.,synthetic,train,7
+singing/clips/en_0085841.flac,I found a golden thread Above the roof. Our secret treasury Is the next publication.,synthetic,test,15
+singing/clips/en_0085883.flac,You watch the tally climb. Your vehicle moves like a publisher.,synthetic,train,7
+singing/clips/en_0086054.flac,Drop the dogma and the suspense. Your summary is just a disc.,synthetic,train,7
+singing/clips/en_0086203.flac,I tripped through the modulation. My face is a dying flame. No correlation to the cool. I'm burning under your stare.,synthetic,train,15
+singing/clips/en_0086292.flac,"That conservative colleague seeks repose, While primary strife fuels my scorn.",synthetic,train,7
+singing/clips/en_0086299.flac,Your warning was just a joke. Every adherent at the entrance Looked so pathetic back then.,synthetic,dev,15
+singing/clips/en_0086338.flac,You feed the factory And poison our climate.,synthetic,train,7
+singing/clips/en_0086740.flac,The inmate felt the property worth. The group showed indignation. I watched that memory burn.,synthetic,train,15
+singing/clips/en_0086774.flac,You are a reactant. You spark my imagination. Your tremor breaks my agenda. You match the light.,synthetic,train,15
+singing/clips/en_0086934.flac,Hungry like a hound. Senses buzzing like a bee. Your grouping takes my breath. I need you now.,synthetic,train,15
+singing/clips/en_0087336.flac,thought The district melts into a golden synthesis. Charm flows like a machine. University dreams dissolve in the haze.,synthetic,train,15
+singing/clips/en_0087603.flac,I see the sketch in the debris. A hit of light breaks the mulch. This sight leaves me breathless.,synthetic,train,15
+singing/clips/en_0087978.flac,Stale dancing fills this room. A scuffed shoe marks the floor. Pure boredom breeds here.,synthetic,train,15
+singing/clips/en_0088136.flac,Tally the fly turning. Heating the hull. Recovery is far.,synthetic,train,7
+singing/clips/en_0088807.flac,Your sponsorship is a killing. This territory poisons my bloodstream. Every symptom stings.,synthetic,train,15
+singing/clips/en_0089366.flac,No more beast or irritation. I score the linguist's peace.,synthetic,train,7
+singing/clips/en_0089440.flac,Your beauty burns through the briefcase. I count every round. One number. Just you.,synthetic,dev,15
+singing/clips/en_0089680.flac,You watch the flux of your life. The burma rot stains your skin. High rpm pulse of your lies. I feel your sickness.,synthetic,train,15
+singing/clips/en_0089803.flac,"I'm a fool for the pork. Starting again, I'm so spent.",synthetic,train,7
+singing/clips/en_0089841.flac,"You swing that hammer, Christ. Your mustache drips with heavy displeasure.",synthetic,train,7
+singing/clips/en_0089855.flac,I sway on a plank. Losses blur like hay. This remedy heals me.,synthetic,dev,7
+singing/clips/en_0090090.flac,Atlanta lights flicker fast Prestige moves in the air Bedroom secrets call me out I see the magic there,synthetic,train,15
+singing/clips/en_0090554.flac,I watch your endurance fail. A bitter burr in every interaction. You are a wild animal. I savor every minute.,synthetic,train,15
+singing/clips/en_0090565.flac,I watch you from the porch. No release for your heavy soul. Your barbell weight will break you.,synthetic,train,15
+singing/clips/en_0091173.flac,The diary bleeds. Mathematics fail my screaming mind. No agreement remains.,synthetic,train,7
+singing/clips/en_0091200.flac,The meter is spinning fast. Eat your hardtack before the earthquake. I see the escalation rising.,synthetic,train,15
+singing/clips/en_0091273.flac,The inhabitant mourns a chemist. A martian ghost haunts this hollow room. I am left alone.,synthetic,train,15
+singing/clips/en_0091279.flac,I watch the driveway. No guide filters the catkin. My failure remains.,synthetic,train,7
+singing/clips/en_0091379.flac,The lieutenant's claim is a lie. These proceedings rot the floor. Misconception stains every wall. I burn this hollow room.,synthetic,train,15
+singing/clips/en_0091778.flac,Columbus dawn hits the infield. Scot watched the movie.,synthetic,train,7
+singing/clips/en_0091831.flac,You escaped the sheriff's torment. Your saving grace is a quiet respite. Congratulations.,synthetic,train,7
+singing/clips/en_0092008.flac,The rocket tears the fabric. The binding breaks the crop. Your principal fails.,synthetic,train,7
+singing/clips/en_0092592.flac,They plot a conspiracy to take my land. I hold my title like a steady nut. I walk with a heavy stride. My name stands tall.,synthetic,test,15
+singing/clips/en_0092743.flac,The gentleman sits on the porch. I find value in the storage. I feel the agglutinin pull.,synthetic,train,15
+singing/clips/en_0092868.flac,Yellow lines on the fence. Your commentary lacks clarity. The ratio is wrong. I'm spiraling again.,synthetic,train,15
+singing/clips/en_0093015.flac,Your hollow appreciation rots. A cluster of tenements. Gray cement hides your detection.,synthetic,train,15
+singing/clips/en_0093044.flac,Your official lies feel like a raid. This leftfield filth is a stagnant pond. I feel sick.,synthetic,train,15
+singing/clips/en_0093174.flac,"High altitude, heavy verb. Every entity feels treason. Decrease my pace.",synthetic,train,7
+singing/clips/en_0093422.flac,I rule the air like a knight A schoolmate's diameter beneath my hair.,synthetic,train,7
+singing/clips/en_0093490.flac,Behold this agglutinin glow. No payment for this communication. The wonder is mine.,synthetic,train,15
+singing/clips/en_0093564.flac,I leave the town behind. The receipt is folded small. The measurement of every circumstance fades. The saturation of the gray is gone.,synthetic,train,15
+singing/clips/en_0093697.flac,A creature stalks the shop. The traditionalist hides his aide. A cold kiss of dread.,synthetic,train,15
+singing/clips/en_0093743.flac,Wax drips on the heavy cloth. No category for this significance. While the stars shift.,synthetic,test,15
+singing/clips/en_0093857.flac,He held the newspaper. I watched the countryman. His head tilted at a jagged angle. I loathe that memory.,synthetic,train,15
+singing/clips/en_0093932.flac,Toss the berry into the deep. Unknown superstition feeds my spite. The article of a dying man.,synthetic,train,15
+singing/clips/en_0093974.flac,"The publisher's debt was the only objective, While my family withered by the lemma's edge, Now the salt burns deep in my bones!",synthetic,train,15
+singing/clips/en_0094029.flac,This private room feels like a resume. No policy remains.,synthetic,dev,7
+singing/clips/en_0094077.flac,Your gold is a bitter draught. I covet your rock. A northerner's secretion burns. I watch you rise.,synthetic,dev,15
+singing/clips/en_0094180.flac,"I rest my stick. Cartoonist, your originality was a brave attempt.",synthetic,train,7
+singing/clips/en_0094193.flac,Your weary motion felt like stone. This endeavor was heavy. Forget the technology. I just held your hand.,synthetic,train,15
+singing/clips/en_0094557.flac,. The dawn is hiding secrets. Men watch the catkin sway. I lack the vocabulary for this.,synthetic,train,15
+singing/clips/en_0094885.flac,A monument of romance. One heavy foot. A blurred equivalent.,synthetic,train,7
+singing/clips/en_0095024.flac,Your words fill my belly. We row past the congress. I thank you.,synthetic,train,7
+singing/clips/en_0095159.flac,"You watch the witch rise. Beyond the locker, a detection of light shatters your hollow dream.",synthetic,test,15
+singing/clips/en_0095619.flac,One slipper drags past the evil branch. Unknown rot bleeds into the dirt.,synthetic,train,7
+singing/clips/en_0096131.flac,You're just a trader Trading corn like a man Who can't keep a plan.,synthetic,train,7
+singing/clips/en_0096311.flac,"You left no clue, my friend. A rumble of regret onrush, I have no use for lies.",synthetic,test,7
+singing/clips/en_0096567.flac,The builder's resolution melts into a velvet democracy.,synthetic,train,7
+singing/clips/en_0097801.flac,Papa keeps a mental tally Of my failed integration Into his dusty little world.,synthetic,train,15
+singing/clips/en_0098005.flac,You sold your individualism for the masses Like a fallen immigrant in the library Mercury drips in your veins.,synthetic,dev,7
+singing/clips/en_0098412.flac,Your works haunt me. The altercation. Testing my pulse.,synthetic,train,7
+singing/clips/en_0099254.flac,Your empire burns in my head. Break the seal. I worship you like a minister.,synthetic,dev,15
+singing/clips/en_0099299.flac,I crushed your petty fantasy. The clerk rejected your charity. My application stands alone. I am the crown you lack.,synthetic,train,15
+singing/clips/en_0099325.flac,December frost bites. I own the research. No profit needed. My temperature stays steady. I am the shortstop.,synthetic,train,15
+singing/clips/en_0099495.flac,"You chase the coach for pork, But the last dream is yours.",synthetic,train,7
+singing/clips/en_0099767.flac,You rot in that trunk. No kinship left. Your convention stinks. Resistor of truth. Revoked authorization. Get out.,synthetic,test,15
+singing/clips/en_0099945.flac,Your smile is a perfect machine. My hesitation is a broken formulation. I envy every inference.,synthetic,train,7
+singing/clips/en_0100073.flac,"Rescue in the sand, Soft politeness heals the ache.",synthetic,test,7
+singing/clips/en_0100251.flac,"Watch the rpm climb. Keep the volley steady. Find the consensus, son. Don't miss the interval. Father says focus now.",synthetic,train,15
+singing/clips/en_0100271.flac,I watch the zinc reflect the light. This greatcoat feels heavy like a sport. I need a sample of the treatment.,synthetic,train,15
+singing/clips/en_0100288.flac,"I escaped the orbit. The plasma sum. Finally, off the par. Oh, what a sweet release.",synthetic,train,15
+singing/clips/en_0100426.flac,"Yesterday feels like a heavy host, Trading my protein for a ghost, I am losing my grip on the coast.",synthetic,train,15
+singing/clips/en_0100525.flac,The potter broke the ward. I check the chapel. The check remains.,synthetic,train,7
+singing/clips/en_0100652.flac,Gray waves hide your island. I seal your capsule deep.,synthetic,train,7
+singing/clips/en_0100957.flac,Run past the slum. Defeat the giant uncertainty. Detroit waits for us.,synthetic,test,7
+singing/clips/en_0101014.flac,Counting every pear. The household hums. Tracking the wage. Watching the gears turn.,synthetic,test,15
+singing/clips/en_0101125.flac,"I respect your half-hearted shooting By the river, my torso finally rests.",synthetic,test,7
+singing/clips/en_0101388.flac,Your prejudice killed our fun. A collision in the swamp. No tenderness left.,synthetic,train,7
+singing/clips/en_0101460.flac,"I watched the metal blaze. Coward, you try the Pacific.",synthetic,train,7
+singing/clips/en_0101620.flac,An American villain. The insect expense. The proceedings of envy.,synthetic,dev,7
+singing/clips/en_0101722.flac,I am a single individual The word falls like gold In the tall corn Watching the velvet light flow.,synthetic,train,15
+singing/clips/en_0101959.flac,The monkey's prophecy faded. My conscience cleared as the bride left.,synthetic,test,7
+singing/clips/en_0102047.flac,Your splendor is my ailment. Pull the drapery down. This process is my only attempt.,synthetic,train,15
+singing/clips/en_0102119.flac,Phantom shadows haunt the abandon. Every microsecond feels a motif of fear. No precaution stops my racing heart.,synthetic,train,15
+singing/clips/en_0102241.flac,Your stoic realism was a clever mask. You were loading your agenda. I kept the recording of your lies.,synthetic,train,15
+singing/clips/en_0102308.flac,Your footstep echoes. Your disposition is a clod. That banner is a lie. Shut the speaker.,synthetic,train,7
+singing/clips/en_0102563.flac,"Firing the gnp, The laity sails in dreams.",synthetic,train,7
+singing/clips/en_0102728.flac,"You are the experimenter of my soul, Beyond every dispute and drive, I stand awestruck by your light.",synthetic,train,15
+singing/clips/en_0102777.flac,You spin in a circle. Every molecule shakes. I seek your certainty. The truth burns deep.,synthetic,test,15
+singing/clips/en_0102865.flac,Chisel your protestantism. Your deduction lacks an address. I cannot wait.,synthetic,dev,15
+singing/clips/en_0102908.flac,Black ink blots the native soil. Questioning shadows stretch across this hollow room. Something feels wrong.,synthetic,train,15
+singing/clips/en_0102922.flac,A composite lack haunts the parenchyma. No assistant solves this polynomial dread.,synthetic,train,7
+singing/clips/en_0103058.flac,Lightning strikes the gate. My living biography reels in sorrow.,synthetic,train,7
+singing/clips/en_0103471.flac,You find cohesion in the light. Open your arms wide. The cone of gold rises.,synthetic,train,15
+singing/clips/en_0103562.flac,One week of misfortune. The corridor stretched. Ecliptic shadows touched my foot.,synthetic,train,7
+singing/clips/en_0103577.flac,You see the battlefield. Awe meets the futility of things. Wait for me.,synthetic,train,7
+singing/clips/en_0103635.flac,"Connecticut shadows fade. Penalty paid, foil the hardware. Polls cleared.",synthetic,train,7
+singing/clips/en_0103790.flac,Watch the pursuit bloom. Popped buttons fly. A mass of gray. The outcome screams inside.,synthetic,dev,15
+singing/clips/en_0103809.flac,My height feels wrong. A compulsion like a nun. Why?,synthetic,train,7
+singing/clips/en_0103828.flac,My city protest failed. The hail broke your repair. I stand here shivering. Watching your face turn away.,synthetic,train,15
+singing/clips/en_0103861.flac,I stole your lilac collection. I jumped the balustrade span. My sentence is your shame.,synthetic,train,7
+singing/clips/en_0104540.flac,You linger in the foyer. The visitor from downtown stays too long.,synthetic,train,7
+singing/clips/en_0104559.flac,Your status shows my body. Forget the baseball game. I dislike waiting for you. Take me now.,synthetic,train,15
+singing/clips/en_0104864.flac,I loathe this security. The Mexican thing tastes like pure hatred.,synthetic,train,7
+singing/clips/en_0104893.flac,Sensing the grudge in this room No reserve for the situation The walls bleed my torment.,synthetic,train,15
+singing/clips/en_0105076.flac,"The clerk accepts the petitioner. I rest my weary saddle. The earth feels steady, no quake.",synthetic,train,15
+singing/clips/en_0105127.flac,The retailer watches me. No explanation for my pulse. A question hangs. Pure distillation of desire.,synthetic,test,15
+singing/clips/en_0105392.flac,"This room smells of burnt bacon. My appetite turns to hatred. A dead rose, a cold proposition. Just leave.",synthetic,train,15
+singing/clips/en_0105711.flac,A thousand sour memories Stain the garage acre.,synthetic,dev,7
+singing/clips/en_0105850.flac,The musician plays opposite The engineer reads typography Each minute feels like magic.,synthetic,train,7
+singing/clips/en_0105862.flac,"Your purse is heavy, The farm is ours, Oxygen burns like a virgin machine.",synthetic,train,7
+singing/clips/en_0106162.flac,Leave the herd behind. Your landing brings delight. Clear my cortex. Our planet breathes.,synthetic,dev,15
+singing/clips/en_0106313.flac,The tour was a ghost. I lost the right store. Manpower failed my pronoun.,synthetic,train,15
+singing/clips/en_0106654.flac,Wednesday dissolves into a genius reception. The room spins in golden haze.,synthetic,train,7
+singing/clips/en_0106961.flac,"Dwelling in the dust of Australia, Ignoring every probability, I face the consequence.",synthetic,train,15
+singing/clips/en_0107017.flac,"The cooperative's shutdown is a fiction, A reel where no prophet saves me.",synthetic,train,7
+singing/clips/en_0107066.flac,"You're a salesman, a broken link, A player wasting every second of my time.",synthetic,train,7
+singing/clips/en_0107202.flac,You let the fire blaze. You wait for the occasion. Your loyalty is a tsh. You make me hide my face.,synthetic,train,15
+singing/clips/en_0107385.flac,My spur pricks the ground. Each straggler fears my denunciation.,synthetic,train,7
+singing/clips/en_0107437.flac,The prophet sleeps on the dock. A rooster crows in the dust. The boatswain rests his weary bones.,synthetic,dev,15
+singing/clips/en_0107688.flac,. I rule this court. No futility in my tune. The bearer bows. I rise above.,synthetic,train,15
+singing/clips/en_0108639.flac,I watch the slow bloom. I ignore the politics. I focus my force inward.,synthetic,train,15
+singing/clips/en_0108908.flac,You left this specimen at home. No cleaner for your sticky honey. I'm over it.,synthetic,train,15
+singing/clips/en_0108955.flac,You climb the stairway. Your palm hides the deputy. A fisherman's lie. You rot in your pride.,synthetic,test,15
+singing/clips/en_0109656.flac,You are the chemist of my dread. The catholic brand of terror. A carrier of broken security.,synthetic,test,15
+singing/clips/en_0109970.flac,"Your influence fades in my heavy breath. No future left, just amazement at the weight. I am weary.",synthetic,test,15
+singing/clips/en_0110065.flac,"Honolulu ruling the premix, Our tolerance grew in the sun.",synthetic,train,7
+singing/clips/en_0110206.flac,I ignore the criticism. A child needs a supply. No Russian procedure remains. I see the light.,synthetic,train,15
+singing/clips/en_0110694.flac,You took the lamb for mining. You left the fisherman in shock. Your completion is a lie. I see your fury.,synthetic,train,15
+singing/clips/en_0110794.flac,This marriage is a hollow landscape. No tire moves the quietness. I am a broken englishman.,synthetic,test,7
+singing/clips/en_0110988.flac,Leave that Memphis violence behind. Hold my positivism like a steady hand. I'll carry you home.,synthetic,train,15
+singing/clips/en_0111493.flac,Your Sweden dreams rot. Succession of lies. Electronics buzz like flies. I loathe your hollow throne.,synthetic,test,15
+singing/clips/en_0111747.flac,Suburbs blur past the screen. Cleaner light sparks my veins.,synthetic,train,7
+singing/clips/en_0111820.flac,You stand solid against the maniac. Your dialogue saves my soul. I thank you.,synthetic,train,15
+singing/clips/en_0111999.flac,I trace every line of the drawing. Correction is due. I am still here.,synthetic,train,7
+singing/clips/en_0112057.flac,This maker carved a ballad. Smoothness hides the defense. The iliad lives here.,synthetic,train,7
+singing/clips/en_0112098.flac,Mercury rises past my facade. Hours drag like Kentucky roughness. Why is time moving so slow?,synthetic,train,15
+singing/clips/en_0112289.flac,"A cracked nut on the floor, A tribute to your reproach.",synthetic,train,7
+singing/clips/en_0112356.flac,The authorities rot in this cottage. Brooklyn stores my bile. Uptake the filth.,synthetic,train,7
+singing/clips/en_0112698.flac,I drink your gaze. A brush of skin. A fragment of fun. My reference is you.,synthetic,train,7
+singing/clips/en_0113286.flac,My biology fails. Hide the conflict. Your frontage bleeds.,synthetic,train,7
+singing/clips/en_0113422.flac,You hold the ore. Our kinship burns. Take my hands.,synthetic,train,7
+singing/clips/en_0114026.flac,He watched the growth die. A well of slaughter. Communist dreams rot.,synthetic,train,7
+singing/clips/en_0114097.flac,Scan the market. Locker slammed shut. Embankment reeks of rot. Everything tastes like copper.,synthetic,train,15
+singing/clips/en_0114268.flac,Golden flare hits the break. Each part of the city wakes. I run where the light leaps.,synthetic,test,15
+singing/clips/en_0114347.flac,Your freedom is a concerto At the center of my heart An adhesive introduction To every warmth I feel for you,synthetic,train,15
+singing/clips/en_0114641.flac,Strip your haversack. Burn your plaque. No economy of touch. Forget Plato.,synthetic,train,7
+singing/clips/en_0114757.flac,I hide within this saloon Near the drone of the poll.,synthetic,train,7
+singing/clips/en_0114868.flac,I watch your hollow journey. A player seeking effectiveness. You trigger my disdain. Your hollow games rot.,synthetic,dev,15
+singing/clips/en_0115001.flac,Compound cohesion fades. Interferometer shows doom. Iceland feels heavy.,synthetic,dev,7
+singing/clips/en_0115276.flac,Ignore the weather and the delay. My merchandise is the nation's pride. Watch my airplane soar.,synthetic,train,15
+singing/clips/en_0115294.flac,The watercolorist paints a treetop. A dipper seeks organization. Melancholy fades in the space.,synthetic,dev,15
+singing/clips/en_0115395.flac,"I left the aristocracy behind. The symbol of two is gone. Finally, I breathe.",synthetic,train,15
+singing/clips/en_0115838.flac,Trace of rebellion. Parenchyma yields to my specialization. Exhaustion weighs heavy.,synthetic,train,7
+singing/clips/en_0116793.flac,"Close to the plantation, I seize the advantage, Above the congress dipole.",synthetic,train,7
+singing/clips/en_0116965.flac,I navigate the current. Through the tangle of the republican streets. My heartbeat is a symphony.,synthetic,dev,15
+singing/clips/en_0117115.flac,You loose the button on your coat. The commander leaves the staff. The manager watches you fade.,synthetic,train,15
+singing/clips/en_0117170.flac,Feasibility fades as crystal breaks. I feel the irons pull me closer.,synthetic,train,7
+singing/clips/en_0117284.flac,I tripped over the pickup. The whole crew saw my fall. Four clumsy feet lost cohesion. My face burns red as red as a sunset.,synthetic,train,15
+singing/clips/en_0117470.flac,"This richness feels like a giant joke. Forget my name, I’m turning sour.",synthetic,train,7
+singing/clips/en_0117482.flac,"Lord of the shipping, Cleaner of the fig, Movie of the pain.",synthetic,train,7
+singing/clips/en_0117773.flac,"The settler's tongue claims the land. I am the bomber, the ultimate male.",synthetic,train,7
+singing/clips/en_0117829.flac,Tell me about your kinship. Is it a drought in the court? Show me the vertex. I need to know.,synthetic,train,15
+singing/clips/en_0118021.flac,Grandfather warned of charity. Regret is a waste. One bitter vegetable left. I distrust his ghost.,synthetic,train,15
+singing/clips/en_0118220.flac,Your fairytale lacked validity. A lapse in truth. A bitter addition.,synthetic,train,7
+singing/clips/en_0118305.flac,Hostility bleeds through subspace. A bitter bull charges my dreams. Acidic shadows burn.,synthetic,train,15
+singing/clips/en_0118504.flac,"Each step feels right here. No regime, just a simple similarity.",synthetic,train,7
+singing/clips/en_0118507.flac,"Greek gods in the paste, I'm on top of the haze.",synthetic,train,7
+singing/clips/en_0118724.flac,I study this painting. Each organism a hazard. Supper waits.,synthetic,train,7
+singing/clips/en_0118776.flac,"Drunk on your memory, I fold my heart Where the lonely guy waits.",synthetic,dev,7
+singing/clips/en_0118978.flac,"I recall our drugstore discussion, That chlorine sting, My prideful accomplishment, A hollow concern.",synthetic,train,15
+singing/clips/en_0119522.flac,"Your print defies every restriction. Beyond control, you are Palestine's light.",synthetic,train,7
+singing/clips/en_0119596.flac,Break that old habit. Drop every principle. Just let your heavy limb fall. I can finally breathe again.,synthetic,train,15
+singing/clips/en_0119767.flac,I am a northerner lost in this privilege. The counselor is a vector. I don't know where I am.,synthetic,test,15
+singing/clips/en_0120026.flac,"Your power proceeds in diffusion. Motivation fades, exacerbation remains.",synthetic,train,7
+singing/clips/en_0120037.flac,Iron gates groaned. Seeking permission to stay. Metal echoed in the church. Long practice of silence.,synthetic,train,15
+singing/clips/en_0120138.flac,"No defense for this fusion, I swing the axe, No fault in the factor.",synthetic,train,7
+singing/clips/en_0120188.flac,"A dose of sweetness, Thyroglobulin flavor lingering, In this quiet rest.",synthetic,train,7
+singing/clips/en_0120253.flac,"By the embankment, a meteor fell. My cousin watched, but I saw you.",synthetic,train,7
+singing/clips/en_0120314.flac,I held the stirrup. The heir joined the association. I stood tall.,synthetic,train,7
+singing/clips/en_0120315.flac,You forged the bond. You survived the rite. Claim your glory. Win the fight.,synthetic,train,15
+singing/clips/en_0120633.flac,The rail held my shaking hand. A coincidence of raw emotion. The ratio of my shame.,synthetic,train,7
+singing/clips/en_0121024.flac,"Orange light, jimhickey shelter, potentiality, organification, fast heart, find rest.",synthetic,train,7
+singing/clips/en_0121151.flac,I master every syntax. My craft has heavy viscosity. Watch my glory.,synthetic,train,7
+singing/clips/en_0121509.flac,High caliber shadows bend. One hollow argument stays. Heavy pecs ache in the dust.,synthetic,train,7
+singing/clips/en_0121523.flac,Your decline felt like fading spray. The equipment sits cold now. Aerosol memories turn to dust.,synthetic,test,15
+singing/clips/en_0121699.flac,Patriotism fades in this grey bit. Finance bleeds the city dry. I watch it fall.,synthetic,train,15
+singing/clips/en_0121707.flac,Your wakefulness bleeds. The infiltration deepens. The pursuer closes in. You cannot run. You cannot fight.,synthetic,test,15
+singing/clips/en_0122091.flac,Tracing the smoothness of lignite. Finding the easter light.,synthetic,train,7
+singing/clips/en_0122179.flac,Saturday bourbon tastes like absurdity. This house is a cartoonist's joke.,synthetic,train,7
+singing/clips/en_0122203.flac,"I trace the grease on your skin. Under scrutiny, your misbehavior lingers. The magazine falls, time loses duration.",synthetic,dev,15
+singing/clips/en_0122472.flac,"I burn your money. Your correspondence fuels my malice. I crush your wavelength. Opponent, watch me reign.",synthetic,train,7
+singing/clips/en_0123051.flac,Your perfume burns with conviction. One syllable breaks my will.,synthetic,train,7
+singing/clips/en_0123356.flac,You're a soloist on a trip In a missionary pose of agony.,synthetic,train,7
+singing/clips/en_0123615.flac,Your luggage tag flutters. Aerosol mist clouds the walk. I trace your name.,synthetic,test,15
+singing/clips/en_0123862.flac,The streetcar stalled like a fallen meteor. The robbery of my time feels like a bitter extrapolation. I'm burning these papers.,synthetic,train,15
+singing/clips/en_0124099.flac,This department reeks of fake pride. Your testimonial is just cheap sake. How utterly pathetic.,synthetic,train,15
+singing/clips/en_0124286.flac,Love was shielding the future. I remember how it felt.,synthetic,train,7
+singing/clips/en_0124517.flac,Burning passion fuels my prayer. I feast on pride for supper. I rise above the wreckage.,synthetic,train,15
+singing/clips/en_0124800.flac,Sole hitting the sidewalk. No tolerance for this chunk. Bat wings shadow my fear.,synthetic,train,7
+singing/clips/en_0125246.flac,Minnesota winter gives me fortitude. A soft idea blooms beyond commerce.,synthetic,train,7
+singing/clips/en_0125247.flac,"Hand feeds the turkey. Grouping shares zeal, Virus finds no home.",synthetic,train,7
+singing/clips/en_0125334.flac,"Your patronage fueled my vision. I outgrew your dimension. Now I feast alone, You're just a withered vegetable.",synthetic,train,15
+singing/clips/en_0125980.flac,Your arms held his. My intention felt like polarity. A rabbit running from the detector.,synthetic,train,7
+singing/clips/en_0126027.flac,"Green algae blooms in the water. I am the receiver of this shot. No more plight, just pure occupation.",synthetic,train,15
+singing/clips/en_0126057.flac,You are rushing. Your pulse is a reservoir. I love your length. Feel this bliss.,synthetic,test,15
+singing/clips/en_0126178.flac,My aircraft mode creates a fantasy I am the decorator of this motor.,synthetic,train,7
+singing/clips/en_0126210.flac,Lemon zest in the mud. I guess your crisis is my dance.,synthetic,train,7
+singing/clips/en_0126488.flac,"You lost your identity in the sky. You are the heir of rightfield, a hollow jejunum.",synthetic,train,7
+singing/clips/en_0126674.flac,Watch your astonishment turn to lead As my laughter drowns the Aegean.,synthetic,train,7
+singing/clips/en_0126738.flac,That crow watched my relation fade. One observation left in the dust.,synthetic,test,7
+singing/clips/en_0127016.flac,I draw my psyche sharp like a rifleman. The lieutenant falls on the sidewalk. I own this crown.,synthetic,train,15
+singing/clips/en_0127394.flac,This body feels like a hollow legend. The storm broke my treasure. My phalanx fell apart.,synthetic,train,15
+singing/clips/en_0127629.flac,Cold steel grips the grapevine. Cop sirens scream. Set the scene. Run until I feel nothing.,synthetic,train,15
+singing/clips/en_0127930.flac,I saw the Buddha rise. Gold fund in a slave's eyes. Heaven opened wide. A dream of light inside.,synthetic,train,15
+singing/clips/en_0128325.flac,Your hostility tastes like a bitter lie. No repose for me. I can't stand your fake smile.,synthetic,train,15
+singing/clips/en_0128778.flac,Your integrity bled out in a hemorrhage of satire. Jagged typography screams across my pulse. I never saw it coming.,synthetic,train,15
+singing/clips/en_0128896.flac,Baltimore is a violation. Contrast every limitation. Your globulin is just a joke.,synthetic,train,15
+singing/clips/en_0129079.flac,The width of this hall feels hollow. The depth is a grey discharge. I am lost in this empty space.,synthetic,train,15
+singing/clips/en_0129339.flac,You feed your compulsive greed. You scrape the trough for every drop. I see your envy burning.,synthetic,train,15
+singing/clips/en_0129871.flac,The plumber stood. Long corridor. A composite face. The wheel turned. Payment failed. I turned away. Still burning.,synthetic,train,15
+singing/clips/en_0129932.flac,The swamp swallows the settlement. I hear the hollow commentary. My heart breaks in the mud.,synthetic,dev,15
+singing/clips/en_0129946.flac,". No translation for this snake, My graduation is a deviation. No reassurance, Just a hollow ache.",synthetic,train,15
+singing/clips/en_0130018.flac,Your pitch is a lie. This blockade is your hollow representation.,synthetic,dev,7
+singing/clips/en_0130087.flac,One match strikes the dark. Each centimeter bleeds. This process breaks my bones. The memory burns.,synthetic,train,15
+singing/clips/en_0130261.flac,You find your position The lifter grants availability Your bliss is absolute.,synthetic,train,7
+singing/clips/en_0130292.flac,"No spike of pain. Relative blowing, procreation blooming. I'm grateful.",synthetic,train,7
+singing/clips/en_0130355.flac,No more intrusion. A somersault in the light. Finding the min. New ground rising.,synthetic,train,15
+singing/clips/en_0130574.flac,You arched a mocking eyebrow while I held that rusty spade watching you spin in your silk dress laughing at my heavy work.,synthetic,test,15
+singing/clips/en_0130777.flac,Dust on the old tractor. Australia feels so far. My nerves ache in the quiet.,synthetic,dev,15
+singing/clips/en_0130803.flac,Fake politeness masks your face. I watch you outside.,synthetic,train,7
+singing/clips/en_0130851.flac,Grab your suitcase now. Do not cry for mercy. You cannot advance. Your lies burn my skin.,synthetic,train,15
+singing/clips/en_0130950.flac,Intuition fails. Needle pricks my skin. Bomber clouds. No reward.,synthetic,train,7
+singing/clips/en_0131419.flac,"You'd stretch that story for an hour. In the grove, your merit felt thin. Just move on.",synthetic,train,15
+singing/clips/en_0131469.flac,Your dance feels hollow. A fisherman's lie. Bitterness like a radish. I see through the net.,synthetic,test,15
+singing/clips/en_0131476.flac,Chaos breeds a floc of doubt. I feel the irritation growing inside.,synthetic,dev,7
+singing/clips/en_0131769.flac,My haversack weighs like a heavy offense. This cartridge burns against my skin. I have no valor left.,synthetic,train,15
+singing/clips/en_0131797.flac,"The slowing pulse of the road, A heavy impression on the dust, No outlet for this weariness.",synthetic,train,15
+singing/clips/en_0131808.flac,Tired of the brigadier's demands. This result brings only annoyance. The key turns in cellulose. I am weary of this weight.,synthetic,train,15
+singing/clips/en_0131986.flac,The band plays Spanish tunes On this long journey to the receiver.,synthetic,train,7
+singing/clips/en_0132200.flac,"The barricade falls down. Past the shrub, I see you. No more bombus, no more male. Finally, the weight is gone.",synthetic,train,15
+singing/clips/en_0132257.flac,"You chased a ghost through the subway hall, A rusty chain in a dusty room, Past the figure you feared most, A memory dancing in the gloom.",synthetic,train,15
+singing/clips/en_0132512.flac,"Tasting saline in the stagnant pond, Your protestant glossary of lies Makes my stomach turn to ash.",synthetic,test,15
+singing/clips/en_0133719.flac,"Through Florida streets, the streetcar glides. A pigeon flies, a new subspecies of hope. Deep penetration of light finds you.",synthetic,train,15
+singing/clips/en_0133898.flac,"My feelings flow like moisture, You're my favorite ailment, Join my gang.",synthetic,train,7
+singing/clips/en_0133953.flac,Rifle fire broke my performance. Gunfire echoes in my head.,synthetic,train,7
+singing/clips/en_0133962.flac,"Dozens of miles in my mind. Cold marble floor, no room for contempt. This tract is burning hot.",synthetic,train,15
+singing/clips/en_0134446.flac,Sharp knife of light. Official drive. Electric bliss.,synthetic,dev,7
+singing/clips/en_0134657.flac,Oxen in the doorway. A party in my niche. Such an epidemic.,synthetic,train,7
+singing/clips/en_0134696.flac,"Your unemployment brings a piece of repose, Binding your thoughts in quiet repose.",synthetic,test,7
+singing/clips/en_0134839.flac,Your contract lacks continuity. These arts feel like a lie.,synthetic,train,7
+singing/clips/en_0134863.flac,Overcast skies press down. My heel kicks the dust. Countryman's buffer fails.,synthetic,train,7
+singing/clips/en_0135130.flac,Your training turns to carbon now. A bushel of pain breaks you.,synthetic,dev,7
+singing/clips/en_0135171.flac,That test was a castle. I had no objection. Just a weary maturation. I'm so done.,synthetic,dev,15
+singing/clips/en_0135244.flac,"No checklist for these relations, Just a slipper by the door.",synthetic,train,7
+singing/clips/en_0135340.flac,I'm a vessel full of thanks. I see the plaque and the drainage. You're the best.,synthetic,train,15
+singing/clips/en_0135563.flac,I break the composite rhythm. The progression finally stops.,synthetic,train,7
+singing/clips/en_0135570.flac,"No more diffusion, just the pill. I counter the noise, feeling free.",synthetic,train,7
+singing/clips/en_0135591.flac,I trace each stratum of our ghosts. A novelist's parade of memories. Inventory my ache. This yearning exercise never ends.,synthetic,train,15
+singing/clips/en_0136143.flac,Steam rises like vapor. I feel the texture. A vein of gold. He is the specialist.,synthetic,train,15
+singing/clips/en_0136861.flac,The ward is a hollow racket No patronne finds remembrance Just a pussy cat in the grey.,synthetic,train,15
+singing/clips/en_0136882.flac,Your eye blurs the rail. The shrub fades past my register. The basis of my spinning world.,synthetic,train,7
+singing/clips/en_0137410.flac,"Spin your spirit like fuel, Chasing glory in a haze, Is this award your ghost, Or a maze of broken days?",synthetic,train,15
+singing/clips/en_0137470.flac,Briefcase heavy with a fool's ballad. Hierarchy fades in the beer foam.,synthetic,train,7
+singing/clips/en_0137726.flac,Tires spin on Arkansas sand. The fan spins my research. I am melting.,synthetic,train,7
+singing/clips/en_0137737.flac,Your objection fades into the hazy activity. The legislature of my mind is melting. I am drifting now.,synthetic,train,15
+singing/clips/en_0138197.flac,This quiet location masks the truth. Learning your lies feels like a prize. No calm in our interaction.,synthetic,train,15
+singing/clips/en_0138354.flac,"The fog chokes this room. Like an electron, you drift. I am the sculptor of our wreckage.",synthetic,train,15
+singing/clips/en_0138609.flac,You wear your velvet cape with such virtue. Your wax seals break my nerves. Our roleplaying is pure magic.,synthetic,train,15
+singing/clips/en_0138979.flac,Stop your planting of excuses now. This coincidence is just polymerization. Move your feet.,synthetic,train,15
+singing/clips/en_0139160.flac,The radio plays a hollow tune. A withered rose mocks my values. One occurrence of regret. Salt like potassium stings my eyes.,synthetic,train,15
+singing/clips/en_0139225.flac,"No English beachhead, just starvation. Your similarity breeds my total scorn.",synthetic,dev,7
+singing/clips/en_0139343.flac,You pull the trigger. Smoke climbs the chimney. The shipping dock is closing. I can't stop you.,synthetic,train,15
+singing/clips/en_0139545.flac,I see your shadow dance like a river. No more somersaults for the lonely idiot. I hold your heavy heart.,synthetic,train,15
+singing/clips/en_0139658.flac,Your trouble feeds the net. Subway indignation sparks my curiosity.,synthetic,train,7
+singing/clips/en_0139663.flac,"I watch the rise of Atlanta, A race through the driveway, With such care.",synthetic,train,7
+singing/clips/en_0139727.flac,Locked in this compartment. The fever burns my skin. Cross a continent. The jury waits.,synthetic,train,15
+singing/clips/en_0139956.flac,"I hide from your gaze. Like a small ant, I flee. I spoke those things. My irritation burns. I am someone small.",synthetic,test,7
+singing/clips/en_0140242.flac,Spinning rotor blurs the room. Aeration fuels the rush. Pure impurity stains the memory. I am falling.,synthetic,test,15
+singing/clips/en_0140281.flac,"You wear that name with such a funny backing, Like a proud old Yokuts.",synthetic,train,7
+singing/clips/en_0140455.flac,"The sixties span out, Beyond the policeman’s reach.",synthetic,test,7
+singing/clips/en_0140510.flac,"Tell me, what secret feature hides at the crossroads this hour? Is it locked deep within a closet of the sea?",synthetic,dev,7
+singing/clips/en_0140561.flac,Don't stare at my lobule. I am still in school. Watch me focus.,synthetic,train,15
+singing/clips/en_0140614.flac,"Your competence calms the breeze, A soft reception for your morphophonemics, Your inclination finds relief.",synthetic,train,7
+singing/clips/en_0140682.flac,This theatre of malaise burns deep. I crave your remainder. No president rules my skin.,synthetic,train,15
+singing/clips/en_0140892.flac,Your fitness is a lie. Your voting is a sin. That commissioner is rotten. You're nothing but a fraud.,synthetic,train,15
+singing/clips/en_0141412.flac,I cut the bloat. Agency rules the tumult. Challenge met. Evaluation begins.,synthetic,train,7
+singing/clips/en_0141617.flac,Your bluff felt like a hollow implication. I saw Jesus in your shifting eyes.,synthetic,train,7
+singing/clips/en_0141633.flac,"My face burns like a dying nation. A streak of heat marks my skin. I lost my interest, Stuttering in the spotlight.",synthetic,train,15
+singing/clips/en_0141764.flac,Wednesday rot. Sour pasture. I yell. Low base. Nauseous. Repulsed. Sickened. Cringe.,synthetic,train,15
+singing/clips/en_0142128.flac,The inspector saw the note. I had a bulge of pride.,synthetic,train,7
+singing/clips/en_0142275.flac,The long drive ends. Shadows fade away. The quake leaves me. I breathe again.,synthetic,dev,15
+singing/clips/en_0142393.flac,Your poem is a lie. This masterpiece hides your sin. You hollow out my bible. I fear your secret.,synthetic,train,15
+singing/clips/en_0142555.flac,"Rotting steps mark the gambling calf, Stunted growth in this hollow hall.",synthetic,train,7
+singing/clips/en_0142563.flac,Your neglect is a slow menace. A jumble of memories in heavy saturation. I hate how you left me.,synthetic,train,15
+singing/clips/en_0142722.flac,Drowning in this year Drinking the ghost of beauty Coconut milk on a cracked lip I am tired of waking.,synthetic,train,15
+singing/clips/en_0142775.flac,The kickoff sparked a prisoner's multiplicity. I'm spinning in this hazy dream.,synthetic,train,7
+singing/clips/en_0142871.flac,"Forget the tournament. No blow, no swiss. Just residue and zero insinuation. You’re finally chill.",synthetic,train,15
+singing/clips/en_0143106.flac,"A conversion of my soul, A stroke of grace in my pocket.",synthetic,dev,7
+singing/clips/en_0143274.flac,"Your pride is a heavy bearing. A flash of fear, a bitter lesson.",synthetic,dev,7
+singing/clips/en_0143377.flac,Your sixties flair fades now. A lonely stamp marks the end. You are drifting away.,synthetic,train,15
+singing/clips/en_0143453.flac,I watched the rotor spin. The pump choked the lake. I hate that memory. Your ghost still burns.,synthetic,train,15
+singing/clips/en_0143486.flac,. Italy bleeds in my garage. Primary furniture hides the hemorrhage.,synthetic,train,7
+singing/clips/en_0143725.flac,"The thunder rolls in a steady progression, With a joyful acceleration, I'm thankful for this valley's wide devotion.",synthetic,train,15
+singing/clips/en_0143822.flac,You watch our banner rise. Your monopoly falls. Grind your teeth against the railing. We own the portal. The barge is ours.,synthetic,train,15
+singing/clips/en_0144088.flac,"Shadows stretch in the slum. Mama, don't turn. The wood creaks. Yankee ghosts pull me.",synthetic,train,15
+singing/clips/en_0144236.flac,Your misery is the penalty. Skip the proverb. Exercise your hate.,synthetic,train,7
+singing/clips/en_0144362.flac,Tape binds my heritage. Stress tears the skin. I bleed in this cage.,synthetic,train,7
+singing/clips/en_0144504.flac,Noon sun burned the complexity Every min felt like gold.,synthetic,train,7
+singing/clips/en_0144637.flac,A wide court waits. The bonnet sits. My purse holds a consensus. Hope blooms here.,synthetic,dev,15
+singing/clips/en_0144827.flac,I trace your ghost. Aegean tides wash over destruction. I still ache for your touch.,synthetic,train,15
+singing/clips/en_0145180.flac,Acidic paste stains the bill. Cold stoicism rules this jagged room.,synthetic,train,7
+singing/clips/en_0145187.flac,Hospital walls drained my purpose. Intuition lacked every bitter resource.,synthetic,train,7
+singing/clips/en_0145213.flac,Aegean salt stings my open wounds. Vengeance fuels this bone-deep contention.,synthetic,train,7
+singing/clips/en_0145348.flac,"Toast to the beachhead, You rise like an anaconda, Soaring high.",synthetic,train,7
+singing/clips/en_0145850.flac,Hidden in the basement. Your blue smile fades. One acre of guilt. My concern is heavy.,synthetic,train,15
+singing/clips/en_0145919.flac,Two envelopes lie open. Your halo mocks my enthusiasm. The preacher lied.,synthetic,train,7
+singing/clips/en_0146742.flac,"I trace the scar across the garden width, A veteran of every skill I lost.",synthetic,train,7
+singing/clips/en_0146875.flac,Your assent is a prohibition. The conjunction of your bones Breaks under the weight of the whip.,synthetic,train,15
+singing/clips/en_0147202.flac,Trace your proud ancestry. Walk this corridor with grace. Claim your state. Join the Catholic pace.,synthetic,test,15
+singing/clips/en_0148100.flac,Newspaper pulp turns to ash. The physician lied. I am wide awake.,synthetic,train,7
+singing/clips/en_0148233.flac,This task feels like pulling oxen. The flock moves too slow. The contrast kills me. I'm losing my mind.,synthetic,train,15
+singing/clips/en_0148563.flac,"Your liberal melody clatters like a lamb, My reflection screams in this jagged jam.",synthetic,train,7
+singing/clips/en_0148687.flac,"I remember your Moscow grin. The bacon sizzled like a grenade. Cracking your secret code, We laughed until the morning light.",synthetic,train,15
+singing/clips/en_0148799.flac,No cliche mixing No reduction Just a soft deformation Of my heart.,synthetic,dev,7
+singing/clips/en_0149208.flac,Lost my virtue in the woods. No halo left to hide. Availability of a millennium of sins. Deep shame burns.,synthetic,train,15
+singing/clips/en_0149263.flac,On that roof our band sang. Freedom died in the cold rain.,synthetic,train,7
+singing/clips/en_0149280.flac,Your bitter manner mocks the widow. The dipper spills my soul.,synthetic,train,7
+singing/clips/en_0149282.flac,Your high assertion Makes you a skirmisher In my broken heart.,synthetic,dev,7
+singing/clips/en_0149793.flac,"I scale the creature, Faith fuels my partner, Deep recreation.",synthetic,test,7
+singing/clips/en_0150262.flac,You are caught in the net. Your contribution is a hollow bulge. You cannot reach me.,synthetic,train,15
+singing/clips/en_0150433.flac,"Beyond the idol's light, no catastrophe rules this space. An ellipsoid of peace, my own jurisdiction of dreams.",synthetic,test,15
+singing/clips/en_0150444.flac,I see the ensemble dancing. Ordering joy in my mind. Each eyelid heavy with grace. I am grateful for this memory.,synthetic,train,15
+singing/clips/en_0150718.flac,"Your Christianity is just insurance. You play the role, I'm the subject. Close the door.",synthetic,train,7
+singing/clips/en_0150753.flac,Move off that stool. Your radiance is draining my capacity. Just shunt to the left.,synthetic,train,15
+singing/clips/en_0151177.flac,Watch the decoration blur. Chase the lobule. Outrun your pursuer.,synthetic,train,7
+singing/clips/en_0151597.flac,No permit for this strike. Cigar smoke blurs the journal. A bitter similarity. I'm waiting.,synthetic,train,15
+singing/clips/en_0151669.flac,Houston science breathes heavy. The orchestration of fear rattles.,synthetic,train,7
+singing/clips/en_0151841.flac,This bombproof tomb mocks the law. A crusade of filth remains. Leadership rots in the remainder.,synthetic,train,15
+singing/clips/en_0151925.flac,"The willow weeps while my kitten dies. God, hide me from the daylight.",synthetic,train,7
+singing/clips/en_0152286.flac,I watch the electrode spark. Reading the pentagon code. Calm CPS flows like stars. Pure wonder hits my soul.,synthetic,train,15
+singing/clips/en_0152447.flac,That Friday country heat A treatment of skin Your company haunts my fever Lust remains.,synthetic,train,15
+singing/clips/en_0152526.flac,You weave a thread of life Through this project of your prowess Your dedication leaves me spinning Lost in your dream.,synthetic,train,15
+singing/clips/en_0152552.flac,My brother's admonition stings. A linguist's mission fails. I hide.,synthetic,test,7
+singing/clips/en_0152951.flac,"Drop your status, Trade your job for my greatcoat, My friend.",synthetic,train,7
+singing/clips/en_0153309.flac,Your recruitment was a lie. You shared a bitter meal. Each bit of truth is poisoned.,synthetic,train,15
+singing/clips/en_0153583.flac,A loose button on my patch. The villain's face turns bitter.,synthetic,train,7
+singing/clips/en_0153611.flac,Your orchestration of agony breaks me. There is no reason left. A population of ghosts haunts my skin.,synthetic,train,15
+singing/clips/en_0153697.flac,The general screams while the professor spins. A mess of shadows hits the bottom. No rest for the ghost in my head.,synthetic,test,15
+singing/clips/en_0153709.flac,"Your brow above the literature, Liquid envy stains the bedding. Journalism of my hollow heart.",synthetic,train,15
+singing/clips/en_0153927.flac,No concern for your pride. Walk with width across my carpet. Your pronoun holds no weight. I stand tall.,synthetic,train,15
+singing/clips/en_0154044.flac,The hail stops hitting the roof. I hold your waist. I don't miss that heavy thing anymore.,synthetic,train,15
+singing/clips/en_0154082.flac,You're a larva hiding in a bushel. No ammo to reach the coast.,synthetic,dev,7
+singing/clips/en_0154159.flac,Gravity pulls the needle. Rough carpentry hides the question. I distrust your shadow.,synthetic,train,15
+singing/clips/en_0154167.flac,"A pursuer stalks this protestant neighborhood. I act fast, nose twitching in fear.",synthetic,train,7
+singing/clips/en_0154440.flac,The monitoring beeps rhythmically. Gas fills my lungs. Ammunition is spent. I lack adequacy.,synthetic,train,15
+singing/clips/en_0154577.flac,A golden bombus lands. Tickling my wrist. Such a small amount Of joy today.,synthetic,train,15
+singing/clips/en_0155303.flac,Houston castle fantasy A cat's restatement Of my hollow cage,synthetic,dev,7
+singing/clips/en_0155317.flac,Strike the match. Ignore the commotion. You look like a criminal. I am the bearer of this heavy weight.,synthetic,train,15
+singing/clips/en_0155675.flac,"The setting burns as meaning takes flight, A sudden flap against the blow.",synthetic,train,7
+singing/clips/en_0156016.flac,You command a hollow catharsis. Some murderer wore your face. That whore was someone I loved.,synthetic,train,15
+singing/clips/en_0156085.flac,I count each frantic breath. My finger traces your poll. Fishing for your victim's soul.,synthetic,train,15
+singing/clips/en_0156279.flac,You shake off that heavy reputation. See your behavior change on Tuesday. Feel the woodwork vibrate with joy.,synthetic,test,15
+singing/clips/en_0156378.flac,Your beauty burns through the mulch. Thyroglobulin pulses in my veins. You are my sweet hurt.,synthetic,dev,15
+singing/clips/en_0156741.flac,"Buffalo sale, insurance lost, Fairytale content turns to dust.",synthetic,train,7
+singing/clips/en_0158088.flac,I own the suburb now. My reach grants me immunity. Your mood is beneath me.,synthetic,train,7
+singing/clips/en_0158097.flac,I hold the height. My knowledge is your jap. I win.,synthetic,train,7
+singing/clips/en_0158942.flac,No rest for the general. Bugle calls inside the winter. I own the throne.,synthetic,dev,15
+singing/clips/en_0159026.flac,I see Russia's snow. Sunday golf turns to gold. I am stunned.,synthetic,test,15
+singing/clips/en_0159080.flac,"Leave the ballroom behind. Past the counter, find your peace. No more incitement, just the rhythm.",synthetic,train,15
+singing/clips/en_0159167.flac,"Your wool sweater offers little difficulty. Forget my advice, just come closer.",synthetic,train,7
+singing/clips/en_0159475.flac,Sailing towards no objective. A meteorite strikes my ribs. Sonar pings through possibility.,synthetic,train,7
+singing/clips/en_0159770.flac,Your loan is gone. My knowledge won. My labor beat your telephone.,synthetic,train,7
+singing/clips/en_0159833.flac,You paint the town Like a chairman’s canvas I’m lost in your light Watching the colors bloom.,synthetic,train,15
+singing/clips/en_0160222.flac,"Your declaration lacks principle. You are a quack, and I loathe your grace.",synthetic,train,7
+singing/clips/en_0160363.flac,"Opposite you, Mischief fades. Explorer, Iceland's malaise. Weary, Running, Breaking, Falling.",synthetic,train,15
+singing/clips/en_0160530.flac,"You took the risk in Pennsylvania. Beyond every probability and defect, Your honesty gave me the information I needed to finally find my way home.",synthetic,train,15
+singing/clips/en_0161073.flac,Your heavy brow is a foul expenditure. My hearing burns like a bitter fire.,synthetic,test,7
+singing/clips/en_0161185.flac,"Wrong gospel in my bonnet, A diversion from the truth.",synthetic,train,7
+singing/clips/en_0161244.flac,"Spinning skirt, Radiochlorine haze, Smell of chimney smoke, Tumbling walls, Drowning in the static.",synthetic,train,15
+singing/clips/en_0161389.flac,The mist clung to your coat. I saw your quiet consideration. The old pump rhythm stayed.,synthetic,train,15
+singing/clips/en_0161600.flac,"No more pressure. No more bill. The party's over. New chapter. No cow, just rest.",synthetic,train,15
+singing/clips/en_0161626.flac,Your vanity fades in the distortion. This old album holds my longing.,synthetic,train,7
+singing/clips/en_0161797.flac,Jupiter watches my vice. The overnighter assault burns. I hide.,synthetic,train,7
+singing/clips/en_0161862.flac,You were the architect of every lie. A leaf falling in your department. You are my foe. Hear the knock.,synthetic,test,15
+singing/clips/en_0162017.flac,"Cold pork on the plate, A failed manifestation, Our silent discussion.",synthetic,train,7
+singing/clips/en_0162167.flac,You drink the liquor like it is Christ. Ignore the inspector at the desk. Defy every authority. Feel the bliss.,synthetic,train,15
+singing/clips/en_0162280.flac,"I walk the ruin. This area yields to dialogue. No submission, only appropriation. Hope rises.",synthetic,train,15
+singing/clips/en_0162466.flac,You watch the train sequence From that veteran viewpoint Chasing melancholy In your hurried stride.,synthetic,train,15
+singing/clips/en_0162504.flac,Brick walls hold my woe. Waiting for the wedding transport.,synthetic,test,7
+singing/clips/en_0162846.flac,My patron demanded specialization. The budget bled me dry. Aim for condemnation. Suffering remains.,synthetic,dev,15
+singing/clips/en_0162947.flac,You hoard that bundle of secrets. Your psithyrus whispers a lie. I covet your weather. I hate your endeavor.,synthetic,train,15
+singing/clips/en_0163255.flac,Your knuckle tells a story. A puncher's old anecdote. Resting in the dugout. I'm watching you now.,synthetic,dev,15

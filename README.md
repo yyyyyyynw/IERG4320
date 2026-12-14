@@ -43,8 +43,10 @@ experiments/                # fine-tuning + benchmarking (not used by the app)
   evaluate_models.py        # benchmark Whisper vs Wav2Vec2 checkpoints
   prepare_singing_data.py   # build the singing corpus from LAION SV1K
   README.md                 # how to reproduce the experiments
-data/singing/               # training corpus (827 clips, 2.61 h) — not in git
-my_custom_dataset/          # 20 real pop clips + metadata.csv (eval set)
+data/
+  metadata.csv              # one row per clip: file_name, sentence, source, split, duration
+  real/                     # 20 real pop clips (tracked)
+  singing/clips/            # 827 synthetic clips (git-ignored, regenerable)
 results/RESULTS.md          # all benchmark tables
 tests/test_core.py          # fast unit tests
 ```
@@ -71,7 +73,7 @@ pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
 # CLI — writes lyrics, vocals.wav, instrumental.wav and result.json
 python main.py song.mp3
 python main.py song.mp3 --reference_text "the correct lyrics here"
-python main.py my_custom_dataset/audio/clip_018.wav
+python main.py data/real/clip_018.wav
 python main.py song.mp3 --no-separate        # skip Demucs (faster, lower quality)
 
 # Web demo — http://127.0.0.1:7860
@@ -87,16 +89,25 @@ full-length song never goes through the model in one piece.
 
 ## Data
 
-| folder | contents | used for |
-|---|---|---|
-| `data/singing/` | 827 clips, 2.61 h, synthetic English singing with lyrics, CC-BY-4.0 ([LAION Singing Voice 1K](https://huggingface.co/datasets/laion/singing-voice-1k)) | Wav2Vec2 fine-tuning experiment |
-| `my_custom_dataset/` | 20 real pop clips + `metadata.csv` | real-song evaluation / demo |
+One dataset, one manifest. `data/metadata.csv` has a row per clip with a
+`source` and a `split` column, so the real clips sit next to the synthetic ones
+without contaminating the benchmark:
 
-`data/` is git-ignored (~700 MB). Rebuild it with:
+| source | folder | clips | split | used for |
+|---|---|---:|---|---|
+| `synthetic` | `data/singing/clips/` | 827 (2.61 h) | train 661 / dev 83 / test 83 | Wav2Vec2 fine-tuning |
+| `real` | `data/real/` | 20 | `eval` | real-song evaluation + demo |
+
+Synthetic audio is CC-BY-4.0 ([LAION Singing Voice 1K](https://huggingface.co/datasets/laion/singing-voice-1k))
+and git-ignored (~875 MB); the 20 real clips and the manifest are tracked.
+Rebuild the synthetic half with:
 
 ```bash
 python experiments/prepare_singing_data.py --max-clips 900 --max-seconds 15
 ```
+
+The real clips are never used for training, so the real-song WER in
+`results/RESULTS.md` is a held-out number.
 
 ## Results
 

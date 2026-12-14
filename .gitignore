@@ -18,13 +18,16 @@ cache/
 *.log
 *.err
 
-# Training data (~700 MB of audio). Regenerate with:
+# Synthetic singing corpus (~875 MB). Regenerate with:
 #   python experiments/prepare_singing_data.py
-data/
+data/singing/
 
-# Evaluation detail: keep the summary tables, skip per-clip dumps
+# Evaluation detail: keep the summary, skip per-clip dumps
 results/**/evaluation.csv
 
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Stale folder whose debug.log is held open by another process; delete after reboot
+data/laion_singing/

@@ -154,18 +154,21 @@ def main(args) -> None:
     dataset_dir = Path(args.dataset_path).resolve().parent
     df["path"] = df["file_name"].apply(lambda name: str(dataset_dir / name))
     df = df[df["path"].apply(os.path.exists)].reset_index(drop=True)
+
+    # The merged dataset carries one row per clip with `source` and `split`.
+    if "source" in df.columns:
+        df = df[df.source == "synthetic"].reset_index(drop=True)
+    if "split" not in df.columns:
+        df = split_frame(df, args.seed, args.dev_ratio, args.test_ratio)
     if len(df) < 5:
         raise SystemExit(f"Only {len(df)} usable audio files found - need at least 5.")
 
-    df = split_frame(df, args.seed, args.dev_ratio, args.test_ratio)
     print(df["split"].value_counts().to_string())
-
     split_ids = {
         name: sorted(df.loc[df.split == name, "file_name"].tolist())
         for name in ("train", "dev", "test")
     }
     (output_dir / "split.json").write_text(json.dumps(split_ids, indent=2), encoding="utf-8")
-    print(f"Split written to {output_dir / 'split.json'}")
 
     if args.prepare_only:
         for name, ids in split_ids.items():

@@ -53,17 +53,26 @@ def test_clean_for_vocab_spells_out_digits():
 
 
 def test_dataset_metadata_is_clean():
-    """Every row of the consolidated training metadata points at a real file."""
-    root = Path(__file__).resolve().parent.parent / "data" / "singing"
+    """Every row of data/metadata.csv points at a real file, with no duplicates.
+
+    Rows for the synthetic corpus are skipped when the (git-ignored) audio has
+    not been downloaded in this checkout.
+    """
+    root = Path(__file__).resolve().parent.parent / "data"
     meta = root / "metadata.csv"
     if not meta.exists():
-        return  # dataset not downloaded in this checkout
+        return
     rows = list(csv.DictReader(open(meta, encoding="utf-8")))
     assert rows
-    missing = [r["file_name"] for r in rows if not (root / r["file_name"]).exists()]
-    assert not missing, f"{len(missing)} metadata rows have no audio, e.g. {missing[:3]}"
+    assert {"file_name", "sentence", "source", "split"} <= set(rows[0]), "missing columns"
+
     names = [r["file_name"] for r in rows]
     assert len(names) == len(set(names)), "duplicate rows in metadata.csv"
+    assert {"synthetic", "real"} == {r["source"] for r in rows}
+
+    missing = [r["file_name"] for r in rows if not (root / r["file_name"]).exists()]
+    missing = [m for m in missing if not m.startswith("singing/") or (root / "singing" / "clips").exists()]
+    assert not missing, f"{len(missing)} metadata rows have no audio, e.g. {missing[:3]}"
 
 
 if __name__ == "__main__":

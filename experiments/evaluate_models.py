@@ -1,7 +1,8 @@
-"""Evaluate Whisper against the Wav2Vec2 checkpoints on a labelled CSV.
+"""Evaluate Whisper against the Wav2Vec2 checkpoints on the merged dataset.
 
-    python experiments/evaluate_models.py --metadata data/singing/metadata.csv \
-        --split_json models/wav2vec2_singing/split.json --split_name test
+    python experiments/evaluate_models.py --metadata data/metadata.csv \
+        --source synthetic --split test
+    python experiments/evaluate_models.py --metadata data/metadata.csv --split eval
 
 Outputs per-clip detail (evaluation.csv) and a summary table (summary.md).
 """
@@ -54,8 +55,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--metadata", required=True)
     parser.add_argument("--models", default="all")
-    parser.add_argument("--split_json", default=None)
-    parser.add_argument("--split_name", default="test", choices=["train", "dev", "test"])
+    parser.add_argument("--split", default=None,
+                        help="Comma-separated split values to keep, e.g. test or eval")
+    parser.add_argument("--source", default=None,
+                        help="Comma-separated sources to keep, e.g. synthetic or real")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--out", default="results")
     parser.add_argument("--device", default=None)
@@ -66,10 +69,13 @@ def main() -> None:
     df["path"] = df["file_name"].apply(lambda name: str(metadata.parent / name))
     df = df[df["path"].apply(lambda p: Path(p).exists())].reset_index(drop=True)
 
-    if args.split_json:
-        split = json.loads(Path(args.split_json).read_text(encoding="utf-8"))
-        df = df[df["file_name"].isin(set(split[args.split_name]))].reset_index(drop=True)
-        print(f"Restricted to split '{args.split_name}': {len(df)} clips")
+    if args.split and "split" in df.columns:
+        wanted = {s.strip() for s in args.split.split(",")}
+        df = df[df.split.isin(wanted)].reset_index(drop=True)
+    if args.source and "source" in df.columns:
+        wanted = {s.strip() for s in args.source.split(",")}
+        df = df[df.source.isin(wanted)].reset_index(drop=True)
+    df = df[df["path"].apply(lambda p: Path(p).exists())].reset_index(drop=True)
     if args.limit:
         df = df.head(args.limit)
     print(f"Evaluating on {len(df)} clips")
