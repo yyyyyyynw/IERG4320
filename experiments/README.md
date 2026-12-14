@@ -44,6 +44,14 @@ python experiments/evaluate_models.py --metadata my_custom_dataset/metadata.csv 
 Training took ~55 min on a 6 GB RTX 3060 laptop (batch 2 × grad-accum 4, frozen
 feature encoder, gradient checkpointing, fp16).
 
+## Disk footprint
+
+Model weights are not in git. Locally only the final fine-tuned checkpoint is
+kept (`models/wav2vec2_singing`, 360 MB); the broken v1 and the intermediate
+`checkpoint-*` folders (which held ~1 GB of optimizer state each) were deleted —
+retraining recreates them, and the numbers they produced are recorded in
+`results/RESULTS.md`.
+
 ## Outcome
 
 Fine-tuning cut synthetic-singing WER from 67.0 % to 42.3 % and CER from 38.2 %
